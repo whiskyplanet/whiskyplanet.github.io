@@ -627,10 +627,12 @@ const I18={
 '스페이사이드':['Speyside','スペイサイド'],
 '하이랜드':['Highland','ハイランド'],
 '아일라':['Islay','アイラ'],
-'그 외 스카치':['Other Scotch','その他スコッチ'],
+'스카치':['Scotch','スコッチ'],
 '버번':['Bourbon','バーボン'],
 '일본':['Japan','日本'],
-'한국·기타':['Korea & more','韓国・その他'],
+'아일랜드':['Ireland','アイルランド'],
+'한국':['Korea','韓国'],
+'대만·기타':['Taiwan & more','台湾・その他'],
 '평면':['2D','2D'],
 '많이 기록될수록 병이 커져요':['More notes, bigger bottle','記録が増えるほどボトルが大きくなります'],
 '움직이기':['Play','動かす'],
@@ -959,8 +961,9 @@ const NM={'라프로익10':['Laphroaig 10','ラフロイグ10年'],'라가불린
 const wn=n=>LG==='ko'?n:NM[n]?.[LG==='en'?0:1]??n;
 const key=q=>q.replace(/[\s'’]/g,'').toLowerCase(),found=(w,k)=>[w.n,...(NM[w.n]||[])].some(t=>key(t).includes(k));
 const FF=()=>LG==='ja'?'"Pretendard JP",Pretendard,"Yu Gothic",sans-serif':'Pretendard,"Malgun Gothic",sans-serif';
-const REG={speyside:['스페이사이드','#ffd45e'],highland:['하이랜드','#b9e46a'],islay:['아일라','#ffffff'],scotch:['그 외 스카치','#7fe0e6'],bourbon:['버번·미국','#ff8f70'],japan:['일본','#ff7ac8'],other:['한국·기타','#d3bcff']};
-const FEEL=["바닐라","벌꿀","꽃","시트러스","견과류","과일","오크","셰리","스모키","스파이스","건과일","초콜릿·커피","카라멜","풀·허브","피트","바다·소금","계피"],ZONE=["speyside","highland","islay","scotch","bourbon","other","japan"];
+const REG={scotch:['스카치','#ffd45e'],bourbon:['버번·미국','#ff8f70'],ireland:['아일랜드','#b9e46a'],japan:['일본','#ff7ac8'],korea:['한국','#7fe0e6'],other:['대만·기타','#d3bcff']},SUB={speyside:'스페이사이드',highland:'하이랜드',islay:'아일라'},HOME={'제임슨':'ireland','제임슨 블랙 배럴':'ireland','부쉬밀10':'ireland','부쉬밀 블랙 부쉬':'ireland','레드브레스트12':'ireland','틸링 스몰 배치':'ireland','기원 호랑이':'korea'};
+const gp=w=>SUB[w.r]?'scotch':w.r==='other'&&HOME[w.n]||(REG[w.r]?w.r:'other');
+const FEEL=["바닐라","벌꿀","꽃","시트러스","견과류","과일","오크","셰리","스모키","스파이스","건과일","초콜릿·커피","카라멜","풀·허브","피트","바다·소금","계피"],ZONE=["speyside","highland","islay","scotch","bourbon","other","japan","korea"];
 const W=[
  ["산토리 가쿠빈","Suntory Kakubin",6,3695,-2.88,-2.51,2.15,[0,1,2,3],1],
  ["글렌드로낙12","The Glendronach 12",1,3399,1.83,-2.72,-4.54,[0,4,5,6],0],
@@ -1061,7 +1064,11 @@ const W=[
  ["카발란 클래식","Kavalan Classic",5,83,-2.34,-4.3,-1.8,[2,5,0,11],0],
  ["싱글톤15","Singleton Dufftown 15",0,81,2.75,-3.09,1.27,[5,12,1,10],0],
  ["아벨라워 아부나흐","Aberlour A’bunadh",0,79,3.39,-3.18,2.49,[7,11,3,5],0],
- ["틸링 스몰 배치","Teeling Small Batch",5,78,0.86,0.67,0.64,[0,9,5,6],6]
+ ["틸링 스몰 배치","Teeling Small Batch",5,78,0.86,0.67,0.64,[0,9,5,6],6],
+ ["기원 독수리","KI ONE Eagle",7,72,2.3,-2.3,1.4,[6,12,0,16],0],
+ ["기원 유니콘","KI ONE Unicorn",7,133,2.0,3.1,1.9,[14,9,3,1],0],
+ ["기원 시그니처","KI ONE Signature",7,38,3.0,-0.9,1.4,[6,4,5,16],0],
+ ["김창수 위스키 김포 2026","Kimchangsoo Whisky Gimpo 2026",7,17,2.6,2.0,1.5,[10,8,7,9],0]
 ].map(([n,en,r,c,x,y,z,f,ty])=>{NM[n]??=[en,en];return{n,r:ZONE[r],c:0,x,y,z,s:0,f:[],ty}});
 
 const FW={'긴 여운':[.6,0,0],'짧은 여운':[-.6,0,0],'부드러운':[0,-.6,-.4],'복합적인':[.6,0,0],'깔끔한':[-.6,-.3,0],'따뜻한':[.3,0,.8],'드라이한':[0,0,.6]};
@@ -1259,18 +1266,18 @@ function pen(x,B,P){const S='"Playfair Display",Georgia,serif',C='Cinzel,"Playfa
   g(q,c,k){x.fillStyle=c;x.beginPath();for(const[a,b]of q)x.lineTo(a*B,b);x.closePath();x.fill();if(k){x.strokeStyle=k;x.lineWidth=8;x.stroke()}},
   j(y,h,c,gold,ink,a,b,d){x.save();x.translate(0,y);x.rotate(-.36);this.R(-h,h,c);this.R(-h,-h+14,gold);this.R(h-14,h,gold);this.T(a,-h*.53,50,ink,C,600);this.T(b,h*.04,92,ink,S,700);this.T(d,h*.56,46,ink,S,500,0,1);x.restore()},
   orn(y,c){x.fillStyle=c;for(const[d,q]of[[0,22],[-42,11],[42,11]]){x.beginPath();x.moveTo(d,y-q);x.lineTo(d+q,y);x.lineTo(d,y+q);x.lineTo(d-q,y);x.fill()}}}}
-const KINSHIP=[['조니워커','조니워커 블랙'],['잭 다니엘스','조니워커 블랙'],['맥캘란','맥캘란12 셰리오크'],['발베니','발베니12 더블우드'],['글렌피딕','글렌피딕12'],['글렌모렌지','글렌모렌지 오리지널'],['라가불린','라가불린16'],['탈리스커','탈리스커10'],['아란','아란10'],['제임슨','제임슨']];
+const KINSHIP=[['조니워커','조니워커 블랙'],['잭 다니엘스','조니워커 블랙'],['맥캘란','맥캘란12 셰리오크'],['발베니','발베니12 더블우드'],['글렌피딕','글렌피딕12'],['글렌모렌지','글렌모렌지 오리지널'],['라가불린','라가불린16'],['탈리스커','탈리스커10'],['아란','아란10'],['제임슨','제임슨'],['기원 ','기원 호랑이']];
 const TONE=[['#efe6d2','#231a12','#a8863c','#1b1b1d'],['#f4f2ec','#1c2a3a','#8a9bb0','#1d3350'],['#16181c','#e9d9a8','#c9a552','#17171a'],['#e9dcc0','#5a1420','#a8863c','#6e1a28'],['#f1ece0','#173f2c','#9c8a4c','#1c4431'],['#5a1822','#f0dca6','#d3ad5b','#2a1114'],['#dfe6e4','#23302e','#7c9894','#3c4a4a'],['#243244','#e8dcc0','#c9a552','#a88a50']];
 const OWN={'조니워커 블루':['#1d3c78','#f0dca6','#d3ad5b','#1d3c78'],'조니워커 레드':['#a81c24','#f8ecd0','#e0c070','#8a141c'],'조니워커 그린':['#1f5a3c','#f0e6c4','#d3ad5b','#17432d'],'잭 다니엘스':TONE[2],'잭 다니엘스 싱글배럴 배럴 스트렝스':TONE[2]};
 const hash=t=>[...t].reduce((a,b)=>a*31+b.charCodeAt(0)>>>0,7),tone=o=>o.ty==null?TONE[0]:OWN[o.n]||TONE[hash(o.n.replace(/[\d ].*$/,''))%8];
-const KIND=['SINGLE MALT','BLENDED WHISKY','BOURBON WHISKEY','TENNESSEE WHISKEY','BLENDED MALT','GRAIN WHISKY','IRISH WHISKEY'],AREA={speyside:'SPEYSIDE',highland:'HIGHLAND',islay:'ISLAY',scotch:'SCOTLAND',bourbon:'AMERICA',japan:'JAPAN',other:''};
-function wording(o){if(o.ty==null)return['',o.n,'',0,'WHISKY',''];const E=NM[o.n][0],m=E.match(/^(.*?)\s*\b(\d{1,2})\b\s*(.*)$/);let n=m?m[1]:E;if(n.length>12&&n.includes(' ')){const c=[...n].map((v,i)=>v===' '?i:-1).filter(i=>i>0).sort((a,b)=>Math.abs(a-n.length/2)-Math.abs(b-n.length/2))[0];n=n.slice(0,c)+'|'+n.slice(c+1)}return[AREA[o.r],n.toUpperCase(),m?m[3]:'',m?+m[2]:0,KIND[o.ty],'']}
+const KIND=['SINGLE MALT','BLENDED WHISKY','BOURBON WHISKEY','TENNESSEE WHISKEY','BLENDED MALT','GRAIN WHISKY','IRISH WHISKEY'],AREA={speyside:'SPEYSIDE',highland:'HIGHLAND',islay:'ISLAY',scotch:'SCOTLAND',bourbon:'AMERICA',japan:'JAPAN',ireland:'IRELAND',korea:'KOREA',other:''};
+function wording(o){if(o.ty==null)return['',o.n,'',0,'WHISKY',''];const E=NM[o.n][0],m=E.match(/^(.*?)\s*\b(\d{1,2})\b\s*(.*)$/);let n=m?m[1]:E;if(n.length>12&&n.includes(' ')){const c=[...n].map((v,i)=>v===' '?i:-1).filter(i=>i>0).sort((a,b)=>Math.abs(a-n.length/2)-Math.abs(b-n.length/2))[0];n=n.slice(0,c)+'|'+n.slice(c+1)}return[AREA[o.r]||'',n.toUpperCase(),m?m[3]:'',m?+m[2]:0,KIND[o.ty],'']}
 const shape=o=>BT[o.n]?BT[o.n].s:o.ty!=null&&KINSHIP.find(k=>o.n.startsWith(k[0]))?BT[KINSHIP.find(k=>o.n.startsWith(k[0]))[1]].s:SHAPE[o.r==='bourbon'?4:[...o.n].reduce((a,b)=>a*31+b.charCodeAt(0)>>>0,7)%4];
 function trace(g,[n,ny,sy,b,f,c]){g.beginPath();g.moveTo(-n,-.8);g.lineTo(-n,ny);g.bezierCurveTo(-n,(ny+sy)/2,-b,(ny+sy)/2,-b,sy);g.lineTo(-f,1-c);g.quadraticCurveTo(-f,1,-f+c,1);g.lineTo(f-c,1);g.quadraticCurveTo(f,1,f,1-c);g.lineTo(b,sy);g.bezierCurveTo(b,(ny+sy)/2,n,(ny+sy)/2,n,ny);g.lineTo(n,-.8);g.closePath()}
 const mix=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t)),rgb=(c,a=1)=>`rgba(${c},${a})`;
 const TEX={};
 function tex(o){
-  if(TEX[o.n])return TEX[o.n];const c=document.createElement('canvas');c.width=220;c.height=420;const g=c.getContext('2d'),q=shape(o),[n,,sy,b,f,,cap]=q,col=REG[o.r][1];
+  if(TEX[o.n])return TEX[o.n];const c=document.createElement('canvas');c.width=220;c.height=420;const g=c.getContext('2d'),q=shape(o),[n,,sy,b,f,,cap]=q,col=REG[gp(o)][1];
   g.translate(110,210);g.scale(200,200);
   const t=(Math.max(-5,Math.min(5,o.x))+5)/10,liq=t<.5?mix([244,200,92],[205,116,34],t*2):mix([205,116,34],[122,42,16],t*2-1),dark=mix(liq,[24,8,2],.62),lite=mix(liq,[255,238,196],.45);
   g.save();trace(g,q);g.clip();g.fillStyle='rgba(190,205,210,.3)';g.fillRect(-1,-1,2,2);
@@ -1386,7 +1393,7 @@ function draw3(list,w,h,dpr,cam,ships=[]){
     const o=v.v,u=glass.un;if(cur!==glass){cur=glass;g.useProgram(glass.p);g.uniform4f(u.R,cam.cy,cam.sy,cam.cp,cam.sp);g.uniform4f(u.O,cam.X0,cam.Y0,w,h);g.uniform4f(u.K,cam.D,cam.S,cam.f,cam.zoom)}
     const q=shape(o.o),m=mesh[SHAPE.indexOf(q)],sy=q[2],t=(Math.max(-5,Math.min(5,o.o.x))+5)/10,l=t<.5?mix([255,196,72],[232,122,28],t*2):mix([232,122,28],[156,52,18],t*2-1),R=BT[o.o.n],k=R?R.k:tone(o.o)[3];
     const yaw=Math.atan2(cam.sy,cam.cy),G=.2*Math.sin(yaw+o.o.x*.5)-yaw;
-    g.bindTexture(g.TEXTURE_2D,label3(o.o,o.H*dpr>200));bind(m.B);g.uniform2f(u.G,Math.cos(G),Math.sin(G));g.uniform3fv(u.C,o.c);g.uniform1f(u.H,o.H);g.uniform3fv(u.L,(R?R.l:l).map(k=>k/255));g.uniform3fv(u.E,R?R.e:[.055,.058,.062]);g.uniform3fv(u.A,hex(R?R.k:REG[o.o.r][1]));g.uniform3fv(u.B,hex(k));g.uniform4f(u.Z,R?-.97:-.8,R?-q[6]:-Math.max(sy+.1,.02),-q[6],-(R&&R.top!=null?R.top:q[1]+.03));g.uniform1f(u.a,o.off?.2:1);g.drawArrays(g.TRIANGLES,0,m.n)}
+    g.bindTexture(g.TEXTURE_2D,label3(o.o,o.H*dpr>200));bind(m.B);g.uniform2f(u.G,Math.cos(G),Math.sin(G));g.uniform3fv(u.C,o.c);g.uniform1f(u.H,o.H);g.uniform3fv(u.L,(R?R.l:l).map(k=>k/255));g.uniform3fv(u.E,R?R.e:[.055,.058,.062]);g.uniform3fv(u.A,hex(R?R.k:REG[gp(o.o)][1]));g.uniform3fv(u.B,hex(k));g.uniform4f(u.Z,R?-.97:-.8,R?-q[6]:-Math.max(sy+.1,.02),-q[6],-(R&&R.top!=null?R.top:q[1]+.03));g.uniform1f(u.a,o.off?.2:1);g.drawArrays(g.TRIANGLES,0,m.n)}
 }
 const ADS=[
  {t:'Discover Your Whisky Universe.',w:.000051,p:innerWidth<900?.035:.46,hull:[.93,.93,.92],tl:.2,b:'#4da3ff'},
@@ -1462,12 +1469,12 @@ function sky(now=0){
   const open=S.open&&by(S.open),kin=open&&open.c>=1?near(open):[],L=W;
   const unit=S.d3?21*Math.max(1,Math.min(1.55,HB/235)):20;
   const P=L.map(o=>{const born=!calm&&S.fresh===o.n?Math.max(0,Math.min(1,(now-C.born)/900)):1,p=pr(o.x/5,o.y/5,o.z/5),q=shape(o),H=unit*LV[lv(o)][2]*(o.n===C.pick?1+C.sel*(LV[lv(o)][2]<.8?1.8:1.2):1)*(born<1?born*(1.8-.8*born)+.001:1),w0=H*q[3]*p[2];
-    return{o,p,H,born,c:[o.x/5*uh,o.y/5*uy,o.z/5*uh],w:w0,R:H*p[2]*Math.abs(cp)+w0*Math.abs(sp),off:!!(S.reg&&o.r!==S.reg||open&&o!==open&&!kin.includes(o))}}).sort((a,b)=>a.p[3]-b.p[3]);
+    return{o,p,H,born,c:[o.x/5*uh,o.y/5*uy,o.z/5*uh],w:w0,R:H*p[2]*Math.abs(cp)+w0*Math.abs(sp),off:!!(S.reg&&gp(o)!==S.reg||open&&o!==open&&!kin.includes(o))}}).sort((a,b)=>a.p[3]-b.p[3]);
   const GLOW=vw<600?3.4:4.5,nName=vw<600?9:vw<1000?14:18,nBot=Math.round(nName*2.2),near1=C.zoom>1?C.zoom**-.6:1;let morph=false;
   P.filter(v=>!v.off&&v.p[0]>-20&&v.p[0]<vw+20&&v.p[1]>T-20&&v.p[1]<T+vh+20).filter(v=>v.o.c>=1).sort((a,b)=>b.o.c-a.o.c||a.o.id-b.o.id).forEach((v,i)=>v.rk=i);
   for(const v of P){const to=v.o===open||kin.includes(v.o)||S.fresh===v.o.n||v.rk<nName?1:v.rk<nBot?.55:0;v.o.b??=to;v.o.b+=(to-v.o.b)*e;if(Math.abs(to-v.o.b)<.01)v.o.b=to;else morph=true;v.b=v.o.b;const k=Math.max(.001,v.b*near1);v.H*=k;v.w=Math.max(5,v.w*k);v.R=Math.max(5,v.R*k)}
   const PB=P.filter(v=>v.b>.03);
-  for(const{o,p,b,off}of P)if(b<.5){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[o.r][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:o.c<1?.45:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');if(!lite){g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill()}g.fillStyle=c;g.beginPath();g.arc(0,0,lite?r+1:r,0,7);g.fill();if(lite){g.strokeStyle='#3a3e46';g.lineWidth=1;g.stroke()}if(S.me&&my[o.n]){g.strokeStyle=GO;g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
+  for(const{o,p,b,off}of P)if(b<.5){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[gp(o)][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:o.c<1?.45:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');if(!lite){g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill()}g.fillStyle=c;g.beginPath();g.arc(0,0,lite?r+1:r,0,7);g.fill();if(lite){g.strokeStyle='#3a3e46';g.lineWidth=1;g.stroke()}if(S.me&&my[o.n]){g.strokeStyle=GO;g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
   if(kin.length){const a=P.find(v=>v.o===open).p;g.strokeStyle=GO;g.lineWidth=1.8;g.lineCap='round';g.setLineDash([4,8]);g.shadowColor=GO;g.shadowBlur=lite?0:8;for(const k of kin){const b=P.find(v=>v.o===k).p;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([]);g.shadowBlur=0;g.lineCap='butt'}
   if(open&&open.c>=1){const v=P.find(v=>v.o===open),y=v.p[1]+v.H*v.p[2]*cp,A=v.w*2.1,B2=A*Math.max(.2,Math.abs(sp));g.save();g.shadowColor=GO;g.shadowBlur=lite?4:18;g.strokeStyle=lite?GO:'#b5dbff';g.lineWidth=2;g.beginPath();g.ellipse(v.p[0],y,A,B2,0,0,7);g.stroke();g.restore()}
   C.ads=[];C.fl=[];const fly=back=>{if(C.f>.6)ADS.forEach((a,i)=>{if(back){g.globalAlpha=open?.25:Math.min(1,(C.f-.6)*3);ship(g,a,i,pr,uh,vw>800);g.globalAlpha=1}})};const cam={cy,sy,cp,sp,X0,Y0,D,S:SS,f:C.f,zoom:C.zoom};if(!M3)fly(true);
@@ -1520,13 +1527,13 @@ const how=(hasA,hasB)=>{const p=S.part,
   tap=p==='fin'?'':`<h2>${tr(p==='aroma'?'향이 진할수록 더 눌러주세요':'맛이 진할수록 더 눌러주세요')}</h2><p class="eg">${tr(p==='aroma'?'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.')}</p><ol class="tap">${(p==='aroma'?[['1번 누르기','피트 향이 은은하게 났어요.',1],['2번 누르기','피트 향이 아주 진하게 났어요.',2],['3번 누르기','피트 향은 안 났어요. 선택이 지워져요.',0]]:[['1번 누르기','단맛이 은은하게 느껴졌어요.',1],['2번 누르기','단맛이 아주 진하게 느껴졌어요.',2],['3번 누르기','단맛은 안 느껴졌어요. 선택이 지워져요.',0]]).map(([n,t,k])=>`<li><em data-s="${k}">${tr(p==='aroma'?'피트':'단맛')}${k===2?` <small>${tr('강하게')}</small>`:''}</em><span><b>${tr(n)}</b>${tr(t)}</span></li>`).join('')}</ol>`;
   return tap?`<section class="how">${tap}</section>`:hasA&&hasB?'':`<p class="must">${tr('향과 무게감을 골라야 등록할 수 있어요.')}</p>`};
 const P={aroma:'향',taste:'맛',fin:'피니시'},ASK={aroma:'어떤 향이 났나요?',taste:'어떤 맛이 느껴졌나요?',fin:'피니시는 어땠나요?'};
-const nk=t=>key(t).replace(/(\d)(년산?|年|yo|years?(old)?)/g,'$1'),names=w=>[w.n,...(NM[w.n]||[])].map(nk),same=(w,q)=>names(w).includes(nk(q)),rg=w=>tr(w.u?'산지 확인 중':REG[w.r][0]);
+const nk=t=>key(t).replace(/(\d)(년산?|年|yo|years?(old)?)/g,'$1'),names=w=>[w.n,...(NM[w.n]||[])].map(nk),same=(w,q)=>names(w).includes(nk(q)),rg=w=>w.u?tr('산지 확인 중'):tr(REG[gp(w)][0])+(SUB[w.r]?' · '+tr(SUB[w.r]):'');
 const like=q=>{const k=nk(q);return k.length<2?'':(l=>l.length?`<h2>${tr('혹시 이 위스키인가요?')}</h2><ul class="list">${l.map(w=>`<li><button data-w="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${rg(w)}</small></button></li>`).join('')}</ul>`:'')(W.filter(w=>names(w).some(t=>t.includes(k)||k.includes(t))).slice(0,3))},ready=()=>S.nn.trim()&&S.nr&&!W.some(w=>same(w,S.nn));
 const chev=ico('chevron_right','ch');
-const item=(w,end,mine)=>`<li><button data-w="${esc(w.n)}"><span class="nm"><b>${esc(wn(w.n))}</b><small><i class="dot" style="background:${REG[w.r][1]}"></i>${rg(w)}${mine?`<em>${tr('내가 등록함')}</em>`:''}</small></span>${end}${chev}</button></li>`;
+const item=(w,end,mine)=>`<li><button data-w="${esc(w.n)}"><span class="nm"><b>${esc(wn(w.n))}</b><small><i class="dot" style="background:${REG[gp(w)][1]}"></i>${rg(w)}${mine?`<em>${tr('내가 등록함')}</em>`:''}</small></span>${end}${chev}</button></li>`;
 const SO={c:'기록 많은 순',h:'지금 인기순',n:'이름순'},FA=[['y','향','섬세','스모키'],['z','맛','달콤','스파이시'],['x','무게감','라이트','리치']];
 const nof=()=>{S.fl={};S.mf=''},fcount=()=>FA.filter(([k])=>S.fl[k]).length+(S.me&&S.mf?1:0);
-const pick=q=>{const k=key(q),H=HOT.map(x=>x[0]),h=w=>H.length-(H.indexOf(w.n)+1||H.length+1);return W.filter(w=>found(w,k)&&(!S.ar||w.r===S.ar&&!w.u)&&FA.every(([a])=>!S.fl[a]||w[a]*S.fl[a]>=1)&&(!S.me||!S.mf||!!my[w.n]===(S.mf==='y'))).sort((a,b)=>S.so==='n'?wn(a.n).localeCompare(wn(b.n),LG,{numeric:true}):(S.so==='h'?h(b)-h(a):0)||b.c-a.c)};
+const pick=q=>{const k=key(q),H=HOT.map(x=>x[0]),h=w=>H.length-(H.indexOf(w.n)+1||H.length+1);return W.filter(w=>found(w,k)&&(!S.ar||gp(w)===S.ar&&!w.u)&&FA.every(([a])=>!S.fl[a]||w[a]*S.fl[a]>=1)&&(!S.me||!S.mf||!!my[w.n]===(S.mf==='y'))).sort((a,b)=>S.so==='n'?wn(a.n).localeCompare(wn(b.n),LG,{numeric:true}):(S.so==='h'?h(b)-h(a):0)||b.c-a.c)};
 const rows=q=>{const l=pick(q),f=fcount(),nar=f||S.ar;
   const t=esc(q.trim()),add=t&&!nar&&!W.some(w=>same(w,q))?`<button class="newb" data-new="1">${ico('add')}<span><b>${tr('“{q}” 직접 추가하기',{q:t})}</b><small>${tr(l.length?'찾는 위스키가 위에 없을 때 눌러주세요.':'직접 추가하면 바로 맛을 기록할 수 있어요.')}</small></span>${chev}</button>`:'';
   if(!l.length&&!nar)return(t?`<p class="none">${tr('“{q}” 검색 결과가 없어요.',{q:t})}</p>`:'')+add;
@@ -1688,14 +1695,18 @@ const PL={"산토리 가쿠빈":["하이볼 하면 먼저 떠오르는 병","The
 "카발란 클래식":["열대 과일 향으로 만나는 대만 몰트","Taiwanese malt with tropical fruit","トロピカルフルーツ香る台湾モルト"],
 "싱글톤15":["한 잔 더 편안하게, 더프타운의 15년","Fifteen easy years from Dufftown","ダフタウンの穏やかな15年"],
 "아벨라워 아부나흐":["물을 타지 않은 셰리 캐스크의 힘","Sherry cask power at cask strength","加水しないシェリー樽の力"],
-"틸링 스몰 배치":["럼 캐스크로 마무리한 더블린의 새 물결","Dublin's new wave, finished in rum casks","ラム樽で仕上げたダブリンの新しい波"]};
+"틸링 스몰 배치":["럼 캐스크로 마무리한 더블린의 새 물결","Dublin's new wave, finished in rum casks","ラム樽で仕上げたダブリンの新しい波"],
+"기원 독수리":["버번 통과 새 오크 통에서 온 바닐라와 캐러멜","Vanilla and caramel from bourbon and new oak","バーボン樽と新樽がくれるバニラとキャラメル"],
+"기원 유니콘":["장작 연기가 피어오르는 한국의 피트 위스키","Korean peat with a curl of wood smoke","薪の煙が立ちのぼる韓国のピート"],
+"기원 시그니처":["53도의 묵직한 힘에 오크와 견과가 가득","Oak and nuts with the weight of 53% ABV","53度の力強さにオークとナッツがたっぷり"],
+"김창수 위스키 김포 2026":["김포에서 빚은 셰리와 스모키의 만남","Sherry meets smoke, made in Gimpo","金浦で生まれたシェリーとスモークの出会い"]};
 const ago=t=>{const d=new Date(t),m=v=>new Date(v.getFullYear(),v.getMonth(),v.getDate()),k=Math.round((m(new Date)-m(d))/864e5);return k<3?tr(['오늘','어제','이틀 전'][Math.max(0,k)]):[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};
 const revs=n=>[...(RV[n]||[]),...(PL[n]?[[tr('위스키 플래닛'),PL[n][LG==='en'?1:LG==='ja'?2:0],'',0,1]]:[])],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">${esc(v[1])}</p><p class="by">${v[4]?`<span class="adm">${esc(v[0])}</span>`:esc(v[0])}${full&&v[3]?` <em>${tr('내 한줄평')}</em>`:''}${full&&v[2]?` · ${ago(v[2])}`:''}</p>`;
 const detail=(o,on)=>{const m=on&&S.more===o.n,R=revs(o.n),R1=R.find(v=>v[1]!=null),big=o.c>=10,mine=S.me&&my[o.n];
   const head=`<div class="row hd"><div><h2>${esc(wn(o.n))}</h2><p class="mute">${[...(o.ty!=null&&TYN[o.ty]?[tr(TYN[o.ty])]:[]),rg(o),...(o.s>=2.5?[tr('의견이 갈려요')]:[])].join(' · ')}</p></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div>`;
   const lead=`<h3>${tr('맛 요약')}</h3><p class="lead">${taste(o)}</p>${o.sd?'':`<p class="ag">${o.aa>=10?tr('10명 중 {n}명이 또 마시고 싶대요',{n:`<b>${again(o)}</b>`}):tr('지금까지 {n}명이 기록했어요',{n:`<b>${o.c}</b>`})}</p>`}<ul class="axs">${[['섬세','스모키','y'],['달콤','스파이시','z'],['라이트','리치','x']].map(([a,b,k])=>{const v=50+Math.max(-5,Math.min(5,o[k]))*10;return`<li><span${o[k]<=-1?' class="on"':''}>${tr(a)}</span><u style="--v:${v}%;--l:${Math.min(50,v)}%;--w:${Math.abs(v-50)}%"></u><span${o[k]>=1?' class="on"':''}>${tr(b)}</span></li>`}).join('')}</ul>`;
   const full=()=>`<section><h3>${tr('마셔본 사람들의 한줄평')}${R.length?`<small>${R.length}</small>`:''}</h3>${R.length?`<ul class="revs">${R.map(v=>`<li><div>${rev(v,1)}</div>${v[3]||v[4]||v[1]==null?'':v.r?`<span class="rr">${tr('신고함')}</span>`:`<button class="rr" data-rr="${RV[o.n].indexOf(v)}" aria-label="${tr('{n}의 한줄평 신고하기',{n:esc(v[0])})}">${tr('신고')}</button>`}</li>`).join('')}</ul>`:`<p class="mute">${tr('아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.')}</p>`}</section>${o.f.length?`<section><h3>${tr('많이 느낀 향과 맛')}</h3>${big?`<ul class="bars">${pct(o).map(([a,p])=>`<li><span>${tr(a)}</span><u style="--v:${p}%"></u><i>${p}%</i></li>`).join('')}</ul>`:`<div class="tags">${o.f.map(([a])=>`<span>${tr(a)}</span>`).join('')}</div>`}</section>`:''}
-   ${near(o).length?`<section><h3>${tr('이 위스키가 좋았다면')}</h3><div class="next">${near(o).map(w=>`<button data-open="${esc(w.n)}"><i class="dot" style="background:${REG[w.r][1]}"></i>${esc(wn(w.n))}</button>`).join('')}</div></section>`:''}
+   ${near(o).length?`<section><h3>${tr('이 위스키가 좋았다면')}</h3><div class="next">${near(o).map(w=>`<button data-open="${esc(w.n)}"><i class="dot" style="background:${REG[gp(w)][1]}"></i>${esc(wn(w.n))}</button>`).join('')}</div></section>`:''}
    ${o.sd?'':`<p class="mute cnt2">${tr('{n}명이 기록했어요',{n:o.c.toLocaleString()})}</p>`}`;
   return `<section class="sheet info2 ${m?'more':''}" aria-label="${esc(wn(o.n))}">${on?`<button class="grab" id="more" aria-expanded="${m}" aria-label="${tr(m?'간단히 보기':'자세히 보기')}"></button>`:''}${head}<div class="bd">${on?lead+(m?full():''):''}</div><div class="ft">${on&&!m?`<button class="peek" id="peek">${R1?`<span>${rev(R1)}</span>`:''}<em>${tr(R.length>1?'한줄평 {n}개와 자세히 보기':'한줄평과 자세히 보기',{n:R.length})}${ico('keyboard_arrow_up')}</em></button>`:''}<button class="go" data-w="${esc(o.n)}">${tr(mine?'내 노트 고치기':'나도 기록하기')}</button></div></section>`};
 const YT=[['imbqzcZn7dk','전국 157개 이마트·트레이더스 총집계! 2026 인기 위스키 TOP 10','주락이월드 / 14F','2026.12.23','17:03'],
@@ -1765,7 +1776,7 @@ function sync(rep){if(!nav||going)return;const k=spot(),s=history.state.s,t=s.le
   if(k==='res'){i=s.findIndex(v=>/^(w-|new)/.test(v));if(i>=0&&i<t){hop(i-t);return}if(i===t)rep=true}
   history[rep?'replaceState':'pushState']({s:[...s.slice(0,rep?t:t+1),k]},'',link(k))}
 function goto(k){k=k.replace('!','');Object.assign(S,{sub:null,open:null,more:null,top:false,ad:null,find:false,lm:false});
-  if(k.startsWith('o-')){const w=W.find(w=>w.id===+k.slice(2));S.tab='map';if(w){S.open=w.n;if(S.reg&&w.r!==S.reg)S.reg=null}}
+  if(k.startsWith('o-')){const w=W.find(w=>w.id===+k.slice(2));S.tab='map';if(w){S.open=w.n;if(S.reg&&gp(w)!==S.reg)S.reg=null}}
   else if(k==='set'){S.tab='my';if(S.me)S.sub='set'}
   else if(k==='map'||HS[k])S.tab=k;
   else{S.tab='add';if(k==='new'){if(S.nn)S.sub='neww'}else if(k==='res'){if(S.mine&&by(S.w))S.sub='result'}else if(S.dw){S.sub='note';S.part=k.slice(2)}}
@@ -1830,7 +1841,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else if(b.id==='home'){S.open=S.ad=null;front()}
   else if(d.tab){S.dk='';if(d.tab==='map')front();S.ad=null;S.top=false;S.tab=d.tab;S.sub=null;S.open=null;S.q='';S.ar=null;nof()}
   else if(d.w){S.nw=null;start(d.w)}
-  else if(d.open){S.more=null;S.open=d.open;S.top=false;if(S.reg&&by(d.open).r!==S.reg)S.reg=null;S.ad=null;S.find=false}
+  else if(d.open){S.more=null;S.open=d.open;S.top=false;if(S.reg&&gp(by(d.open))!==S.reg)S.reg=null;S.ad=null;S.find=false}
   else if('r' in d){S.reg=d.r||null;S.open=null}
   else if(d.d){S.ad=null;S.d3=d.d==='3';C.tf=S.d3?1:0;front()}
   else if(d.new){S.nn=S.q.trim();S.nr='';S.nw=null;S.sub='neww'}
