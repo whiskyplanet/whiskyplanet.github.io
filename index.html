@@ -90,16 +90,16 @@ input::placeholder{color:var(--mute);opacity:1}
 .steps button{color:var(--mute);border-bottom:1px solid transparent;margin-bottom:-1px}
 .steps [aria-current]{color:#fff;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font-size:15px}
-.chips small{font-size:13px;opacity:.85}
+.chips button{font-size:14px}
+.chips small{font-size:12px;opacity:.85}
 .chips [data-s="2"]{font-weight:600}
 .dock{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
 .mini{width:100%;aspect-ratio:1/1;display:block}
 .big{line-height:1.35;word-break:keep-all}
 .body{display:grid;grid-template-columns:repeat(5,1fr)}
-.body button{font-size:13px;line-height:1.3;word-break:keep-all}
+.body button{font-size:12px;line-height:1.3;word-break:keep-all}
 .body [aria-pressed=true]{font-weight:600}
-.ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mute)}
+.end{position:absolute;top:-14px;transform:translateX(-50%);font-size:12px;line-height:16px;color:var(--mute);white-space:nowrap}
 .newb{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
 .newb svg{width:24px;flex:none;color:var(--go);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 .newb b{display:block;font-weight:600;overflow-wrap:anywhere}
@@ -179,7 +179,9 @@ nav svg{stroke-width:1.6}
 :lang(ja) .pads button{font-size:12.5px!important;padding:0 6px!important}
 .pads button{flex:none;padding:0 12px;white-space:nowrap;letter-spacing:-.02em;border-radius:8px;background:#1b1b1b;font-size:14px;font-weight:500;color:#b8b8b8}
 .pads [aria-pressed=true]{background:#3a3a3a;color:#fff;box-shadow:inset 0 -2px var(--go)}
-.sec,.grp h2{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.grp h2{font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);margin-bottom:14px}
+.grp+.grp{margin-top:20px}
 #rows{display:grid;gap:0}
 .newb{padding:10px 0;min-height:68px;border-radius:0;background:none;border-bottom:1px solid var(--line);margin-bottom:22px}
 .newb>svg:first-child{width:22px;height:22px}
@@ -201,7 +203,7 @@ nav svg{stroke-width:1.6}
 .knob::after{content:"";position:absolute;left:var(--v);top:50%;width:11px;height:11px;margin:-5.500px 0 0 -5.500px;border-radius:50%;background:#fff;box-shadow:0 0 10px #4da3ff}
 .mini{border:1px solid #242424;border-radius:12px;background:#050505}
 #gnb button:focus-visible{outline-offset:-2px}
-.body{gap:0;position:relative}
+.body{gap:0;position:relative;margin-top:30px}
 .body::before,.body::after{content:"";position:absolute;left:10%;top:17px;height:3px;border-radius:2px;width:80%;background:#3a3a3a}
 .body::after{width:calc(var(--b)*.8);background:var(--go);box-shadow:0 0 10px #4da3ff90}
 .body button{position:relative;z-index:1;min-height:72px;padding:36px 2px 0;background:none;border-radius:8px;color:var(--mute);display:flex;justify-content:center;align-items:flex-start;text-align:center}
@@ -296,15 +298,15 @@ html:lang(ja) :is(p,h1,h2){line-break:strict;word-break:auto-phrase}
 svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}
 .back{display:inline-flex;align-items:center}
 .back .mi{width:20px;height:20px;flex:none}
-.how{background:#141414;border-radius:14px;padding:18px 16px;display:grid;gap:12px}
-.how h2{font-size:14px;font-weight:600;color:var(--ink)}
-.eg{font-size:13px;line-height:1.5;color:var(--mute);word-break:keep-all;margin-top:-6px}
-.tap{display:grid;gap:12px;list-style:none;padding:2px 0 0;margin:0}
-.tap li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
-.tap span{font-size:13px;line-height:1.5;color:#b8b8b8;word-break:keep-all}
-.tap b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
-.tap small{font-size:12px}
-.tap em{font-style:normal;font-size:14px;line-height:42px;text-align:center;white-space:nowrap;border-radius:8px;border:1px solid #2a2a2a;background:#202020;color:var(--ink)}
+.how{background:#141414;border-radius:14px;margin-top:12px;padding:16px;display:grid;gap:8px}
+.how h2{font-size:13px;font-weight:500;color:#b8b8b8}
+.eg{font-size:12px;line-height:1.5;color:var(--mute);word-break:keep-all;margin-top:-4px}
+.tap{display:grid;gap:8px;list-style:none;padding:2px 0 0;margin:0}
+.tap li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center}
+.tap span{font-size:12px;line-height:1.5;color:var(--mute);word-break:keep-all}
+.tap b{margin-right:6px;font-weight:500;color:#b8b8b8}
+.tap small{font-size:11px}
+.tap em{font-style:normal;font-size:12px;line-height:28px;text-align:center;white-space:nowrap;border-radius:8px;border:1px solid #2a2a2a;background:#202020;color:var(--ink)}
 :lang(ja) .eg,:lang(ja) .tap span{word-break:normal}
 .tap [data-s="1"]{border-color:var(--go);background:#0b1f3a;color:#b5dbff}
 .tap [data-s="2"]{border-color:var(--go);background:var(--go);color:#03101f;font-weight:600}
@@ -783,10 +785,10 @@ const I18={
 '3번 누르기':['Tap three times','3回押す'],
 '피트 향이 은은하게 났어요.':['I noticed a little peat.','ピートの香りがほんのりした。'],
 '피트 향이 아주 진하게 났어요.':['The peat was very strong.','ピートの香りがとても強かった。'],
-'피트 향은 안 났어요. 선택이 지워져요.':['No peat. This clears your choice.','ピートは感じなかった。選択が消えます。'],
+'선택 해제':['Clears your choice','選択を解除'],
 '단맛이 은은하게 느껴졌어요.':['It was a little sweet.','ほんのり甘く感じた。'],
 '단맛이 아주 진하게 느껴졌어요.':['It was very sweet.','とても甘く感じた。'],
-'단맛은 안 느껴졌어요. 선택이 지워져요.':['Not sweet. This clears your choice.','甘さは感じなかった。選択が消えます。'],
+
 '새로운 기록이 추가되었습니다.':['A new note was added.','新しい記録が追加されました。'],
 '첫 기록이 추가되었습니다.':['The first note was added.','最初の記録が追加されました。'],
 '지금 인기 있는 위스키':['Popular right now','いま人気のウイスキー'],
@@ -1524,7 +1526,7 @@ const ico=(n,c='')=>`<svg class="mi ${c}" viewBox="0 -960 960 960" aria-hidden="
 const mag=ico('search'),xx=ico('close');
 const lang=()=>`<span class="lg"><button id="lang" aria-haspopup="true" aria-expanded="${!!S.lm}" aria-label="${tr('언어')}: ${LANGS[LG][1]}">${LANGS[LG][0]}</button>${S.lm?`<span class="lm">${Object.entries(LANGS).map(([k,[c,t]])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===LG}"><span>${t}</span><small>${c}</small></button>`).join('')}</span>`:''}</span>`;
 const how=(hasA,hasB)=>{const p=S.part,
-  tap=p==='fin'?'':`<h2>${tr(p==='aroma'?'향이 진할수록 더 눌러주세요':'맛이 진할수록 더 눌러주세요')}</h2><p class="eg">${tr(p==='aroma'?'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.')}</p><ol class="tap">${(p==='aroma'?[['1번 누르기','피트 향이 은은하게 났어요.',1],['2번 누르기','피트 향이 아주 진하게 났어요.',2],['3번 누르기','피트 향은 안 났어요. 선택이 지워져요.',0]]:[['1번 누르기','단맛이 은은하게 느껴졌어요.',1],['2번 누르기','단맛이 아주 진하게 느껴졌어요.',2],['3번 누르기','단맛은 안 느껴졌어요. 선택이 지워져요.',0]]).map(([n,t,k])=>`<li><em data-s="${k}">${tr(p==='aroma'?'피트':'단맛')}${k===2?` <small>${tr('강하게')}</small>`:''}</em><span><b>${tr(n)}</b>${tr(t)}</span></li>`).join('')}</ol>`;
+  tap=p==='fin'?'':`<h2>${tr(p==='aroma'?'향이 진할수록 더 눌러주세요':'맛이 진할수록 더 눌러주세요')}</h2><p class="eg">${tr(p==='aroma'?'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.')}</p><ol class="tap">${(p==='aroma'?[['1번 누르기','피트 향이 은은하게 났어요.',1],['2번 누르기','피트 향이 아주 진하게 났어요.',2],['3번 누르기','선택 해제',0]]:[['1번 누르기','단맛이 은은하게 느껴졌어요.',1],['2번 누르기','단맛이 아주 진하게 느껴졌어요.',2],['3번 누르기','선택 해제',0]]).map(([n,t,k])=>`<li><em data-s="${k}">${tr(p==='aroma'?'피트':'단맛')}${k===2?` <small>${tr('강하게')}</small>`:''}</em><span><b>${tr(n)}</b>${tr(t)}</span></li>`).join('')}</ol>`;
   return tap?`<section class="how">${tap}</section>`:hasA&&hasB?'':`<p class="must">${tr('향과 무게감을 골라야 등록할 수 있어요.')}</p>`};
 const P={aroma:'향',taste:'맛',fin:'피니시'},ASK={aroma:'어떤 향이 났나요?',taste:'어떤 맛이 느껴졌나요?',fin:'피니시는 어땠나요?'};
 const nk=t=>key(t).replace(/(\d)(년산?|年|yo|years?(old)?)/g,'$1'),names=w=>[w.n,...(NM[w.n]||[])].map(nk),same=(w,q)=>names(w).includes(nk(q)),rg=w=>w.u?tr('산지 확인 중'):tr(REG[gp(w)][0])+(SUB[w.r]?' · '+tr(SUB[w.r]):'');
@@ -1754,7 +1756,7 @@ const V={
   const hasA=Object.keys(S.aroma).length>0,hasB=S.body!=null,ok=S.part==='aroma'?hasA:S.part==='taste'?hasB:hasA&&hasB;
   const chip=([k,v])=>{const s=S[S.part][k]||0;return `<button data-k="${k}" data-s="${s}" aria-label="${tr(v[0])} ${tr(['선택 안 함','느껴짐','강하게'][s])}">${tr(v[0])}${v[1]?` <small>${tr(v[1])}</small>`:''}${s===2?` <small>${tr('강하게')}</small>`:''}</button>`};
   const body=S.part==='fin'?`<div class="grp"><h2>${tr('마신 뒤에 남은 느낌')}</h2><div class="chips">${FIN.map(f=>`<button data-f="${f}" data-s="${S.fin.has(f)?1:0}" aria-pressed="${S.fin.has(f)}">${tr(f)}</button>`).join('')}</div></div>${extra()}`
-   :S.part==='taste'?`<div class="grp"><h2>${tr('느껴진 맛')}</h2><div class="chips">${Object.entries(TW).map(chip).join('')}</div></div><div class="grp"><h2 id="bh">${tr('입안에서 얼마나 묵직했나요?')}</h2><div class="body" role="group" aria-labelledby="bh" style="--b:${S.body==null?0:S.body*25}%">${BODY.map(([t],i)=>`<button data-b="${i}" aria-pressed="${S.body===i}">${tr(t)}</button>`).join('')}</div><p class="ends"><span>${tr('물처럼')}</span><span>${tr('크림처럼')}</span></p></div>`
+   :S.part==='taste'?`<div class="grp"><h2>${tr('느껴진 맛')}</h2><div class="chips">${Object.entries(TW).map(chip).join('')}</div></div><div class="grp"><h2 id="bh">${tr('입안에서 얼마나 묵직했나요?')}</h2><div class="body" role="group" aria-labelledby="bh" style="--b:${S.body==null?0:S.body*25}%">${BODY.map(([t],i)=>`<button data-b="${i}" aria-pressed="${S.body===i}">${tr(t)}</button>`).join('')}<span class="end" style="left:10%">${tr('물처럼')}</span><span class="end" style="left:90%">${tr('크림처럼')}</span></div></div>`
    :Object.entries(GR).map(([g,t])=>`<div class="grp"><h2>${tr(t)}</h2><div class="chips">${Object.entries(WORDS).filter(([,v])=>v[2]===g).map(chip).join('')}</div></div>`).join('');
   return `<div class="top"><button class="back" id="quit">${ico('chevron_left')}${esc(wn(S.w))}</button><h1>${tr(ASK[S.part])}</h1></div><div class="steps">${Object.entries(P).map(([k,t])=>`<button data-p="${k}" ${k===S.part?'aria-current="step"':''}>${tr(t)}</button>`).join('')}</div><div class="scr"><div class="pad">${body}${how(hasA,hasB)}${S.me&&my[S.w]?`<button class="low" id="del">${tr('기록 삭제')}</button>`:''}</div></div><div class="dock"><button class="go" id="next" ${ok?'':'disabled'}>${tr(S.part==='fin'?'위스키맵에 등록하기':'다음')}</button></div>`},
  result(){const w=by(S.w),dy=S.mine.y-w.y,dx=S.mine.x-w.x,b=Math.max(Math.abs(dx),Math.abs(dy));
