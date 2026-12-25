@@ -1,1 +1,1 @@
-window.WP={url:'https://xcsmautihjdvjwcwbloa.supabase.co',key:'sb_publishable_yq5ainv_YfmIXTJ9xy9NwQ_BCvFMgw1',mail:'whiskyplanet.official@gmail.com',kakao:false};
+window.WP={url:'https://xcsmautihjdvjwcwbloa.supabase.co',key:'sb_publishable_yq5ainv_YfmIXTJ9xy9NwQ_BCvFMgw1',mail:'whiskyplanet.official@gmail.com',kakao:false,google:{id:'780635238252-luge2seijm6icqr9ancndhbe7v9apkhh.apps.googleusercontent.com',home:'https://whiskyplanet.github.io/'}};
