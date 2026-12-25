@@ -522,7 +522,6 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 .cnt2{font-size:13px;margin-top:12px}
 @media(min-width:900px){.full .info2.more{max-height:calc(100% - 196px)}}
 @media(max-width:899px) and (max-height:700px){.peek{gap:4px;padding:8px 14px}.peek .say{-webkit-line-clamp:1}.info2 .bd{padding-top:8px}.info2 .lead{font-size:17px;line-height:1.4}.info2 .axs{gap:5px 14px;margin-top:6px}.info2 .ft{gap:8px;padding-top:10px}}
-.chips.st{margin-bottom:10px}
 #rv{display:block;width:100%;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#141414;color:var(--ink);font:400 16px/1.5 var(--f);outline:0}
 #rv:focus{border-color:var(--go)}
 #rvh{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
@@ -900,11 +899,6 @@ const I18={
 '또 마실래요':['Yes, again','また飲みたい'],
 '한 번이면 충분해요':['Once is enough','一度で十分'],
 '한 줄로 남긴다면?':['Sum it up in one line','ひとことで言うと？'],
-'언제 마셨나요?':['When?','いつ飲んだ？'],
-'어떻게 마셨나요?':['How?','どう飲んだ？'],
-'무엇이 떠올랐나요?':['What came to mind?','何を思い出した？'],
-'예: 비 오는 날 천천히 마시기 좋았어요':['e.g. Lovely to sip slowly on a rainy day','例：雨の日にゆっくり飲むのによかった'],
-'예: 하이볼로 마시니 훨씬 부드러워요':['e.g. Much softer as a highball','例：ハイボールにするとずっとまろやか'],
 '예: 캠프파이어 옆에서 사과 먹는 느낌':['e.g. Like eating an apple by a campfire','例：焚き火のそばでりんごを食べる感じ'],
 '위스키 상세에 별명과 함께 보여요.':['Shown with your name on the whisky page.','ウイスキー詳細に名前と一緒に表示されます。'],
 '전화번호와 링크는 쓸 수 없어요.':['Phone numbers and links are not allowed.','電話番号とリンクは使えません。'],
@@ -1093,7 +1087,7 @@ function calc(){
   const cut=new Set(p.filter(([w])=>WORDS[w][2]!=='smoke'&&WORDS[w][3]).map(([w])=>w)).size*.5;
   return{x:nudge(BODY[S.body??2][1],0),y:nudge(sm.length?Math.max(...sm)-Math.min(1.5,cut):Math.min(0,...v),1),z:calcZ()};
 }
-const setNote=m=>Object.assign(S,{aroma:{...m?.a},taste:{...m?.t},body:m?.b??null,fin:new Set(m?.f),rv:m?.r||'',ag:m?.ag||null,rp:null,re:false}),keepNote=()=>({...calc(),a:{...S.aroma},t:{...S.taste},b:S.body,f:[...S.fin],r:S.rv.trim(),ag:S.ag});
+const setNote=m=>Object.assign(S,{aroma:{...m?.a},taste:{...m?.t},body:m?.b??null,fin:new Set(m?.f),rv:m?.r||'',ag:m?.ag||null,re:false}),keepNote=()=>({...calc(),a:{...S.aroma},t:{...S.taste},b:S.body,f:[...S.fin],r:S.rv.trim(),ag:S.ag});
 setNote();
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1587,7 +1581,7 @@ const carTo=(i,q)=>{const c=$('#car');if(c)c.scrollTo({left:i*c.clientWidth,beha
 document.addEventListener('scroll',e=>{const c=e.target;if(c.id!=='car'||!c.clientWidth)return;const i=Math.round(c.scrollLeft/c.clientWidth);if(i===S.bn)return;S.bn=i;document.querySelectorAll('[data-bn]').forEach((d,j)=>j===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'))},true);
 for(const t of['pointerdown','wheel','focusin'])document.addEventListener(t,e=>{if(e.target.closest?.('.car'))S.held=true},{passive:true});
 setInterval(()=>{const c=$('#car');if(!c||S.held||S.auth||calm||document.hidden||c.matches(':hover'))return;if(S.cn>1)carTo(((S.bn||0)+1)%S.cn)},5000);
-const RP=[['언제 마셨나요?','예: 비 오는 날 천천히 마시기 좋았어요'],['어떻게 마셨나요?','예: 하이볼로 마시니 훨씬 부드러워요'],['무엇이 떠올랐나요?','예: 캠프파이어 옆에서 사과 먹는 느낌']],badrv=t=>/https?:|www\.|\.(com|net|kr|io)\b|(\d[\s-]?){9,}/i.test(t);
+const badrv=t=>/https?:|www\.|\.(com|net|kr|io)\b|(\d[\s-]?){9,}/i.test(t);
 const TYN=['싱글몰트','블렌디드','버번','테네시 위스키','블렌디드 몰트'];
 const josa=(t,a,b)=>{const c=t.charCodeAt(t.length-1)-0xAC00;return t+(c>=0&&c<11172&&c%28?a:b)};
 const LEAN={x:[['가벼운','가볍고','light','軽めの','軽めで'],['묵직한','묵직하고','rich','重めの','重めで']],y:[['섬세한','섬세하고','delicate','繊細な','繊細で'],['스모키한','스모키하고','smoky','スモーキーな','スモーキーで']],z:[['달콤한','달콤하고','sweet','甘めの','甘めで'],['스파이시한','스파이시하고','spicy','スパイシーな','スパイシーで']]};
@@ -1752,7 +1746,7 @@ const V={
  add(){return `<div class="scr"><header class="hero"><h1>${tr('같은 위스키,<br>당신은 어떻게 느꼈나요?')}</h1><p>${tr('내 기록 하나가 모두의 위스키 지도를 움직여요.')}</p></header><div class="pad">${car()}<h2 class="pickh">${tr('마신 위스키를 골라주세요')}</h2><div class="seek"><input id="q" type="search" aria-label="${tr('위스키 이름')}" placeholder="${tr('위스키 이름 찾기')}" value="${esc(S.q)}" autocomplete="off">${mag}</div><div class="pads">${[['','전체'],...Object.entries(REG).map(([k,v])=>[k,v[0]])].map(([k,t])=>`<button data-ar="${k}" aria-pressed="${(S.ar||'')===k}">${tr(t)}</button>`).join('')}<button class="plus" data-new="1">${ico('add')}${tr('직접 추가')}</button></div><div id="rows">${rows(S.q)}</div></div></div>`},
  neww(){return `<div class="top"><button class="back" id="nback">${ico('chevron_left')}${tr('목록으로')}</button><h1>${tr('목록에 없는 위스키 추가')}</h1></div><div class="scr"><div class="pad"><div class="grp"><h2><label for="nn">${tr('위스키 이름')}</label></h2><input id="nn" maxlength="40" autocomplete="off" placeholder="${tr('예: 스프링뱅크10')}" value="${esc(S.nn)}"><p class="mute" style="margin-top:8px">${tr('숙성 연수가 있으면 이름 뒤에 함께 적어주세요.')}</p></div><div class="grp" id="like" aria-live="polite">${like(S.nn)}</div><div class="grp"><h2>${tr('산지')}</h2><div class="chips">${[...Object.entries(REG).map(([k,v])=>[k,v[0]]),['none','잘 모르겠어요']].map(([k,t])=>`<button data-g="${k}" data-s="${S.nr===k?1:0}" aria-pressed="${S.nr===k}">${tr(t)}</button>`).join('')}</div></div><p class="mute">${tr('노트를 쓰면 바로 지도에 올라가요.')}</p></div></div><div class="dock"><button class="go" id="nnext" ${ready()?'':'disabled'}>${tr('맛 노트 쓰기')}</button></div>`},
  note(){const extra=()=>`<div class="grp"><h2 id="agh">${tr('또 마실래요?')}<small>${tr('선택')}</small></h2><div class="chips" role="group" aria-labelledby="agh">${[['y','또 마실래요'],['n','한 번이면 충분해요']].map(([k,t])=>`<button data-ag="${k}" data-s="${S.ag===k?1:0}" aria-pressed="${S.ag===k}">${tr(t)}</button>`).join('')}</div></div>
-   <div class="grp"><h2><label for="rv">${tr('한 줄로 남긴다면?')}</label><small>${tr('선택')}</small></h2><div class="chips st">${RP.map(([t],i)=>`<button data-rp="${i}" data-s="${S.rp===i?1:0}" aria-pressed="${S.rp===i}">${tr(t)}</button>`).join('')}</div><textarea id="rv" rows="2" maxlength="60" enterkeyhint="done" aria-describedby="rvh" placeholder="${tr(RP[S.rp??2][1])}">${esc(S.rv)}</textarea><p id="rvh" class="${S.re?'bad':''}"><span aria-live="polite">${S.re?tr('전화번호와 링크는 쓸 수 없어요.'):tr('위스키 상세에 별명과 함께 보여요.')}</span><i>${S.rv.length}/60</i></p></div>`;
+   <div class="grp"><h2><label for="rv">${tr('한 줄로 남긴다면?')}</label><small>${tr('선택')}</small></h2><textarea id="rv" rows="2" maxlength="60" enterkeyhint="done" aria-describedby="rvh" placeholder="${tr('예: 캠프파이어 옆에서 사과 먹는 느낌')}">${esc(S.rv)}</textarea><p id="rvh" class="${S.re?'bad':''}"><span aria-live="polite">${S.re?tr('전화번호와 링크는 쓸 수 없어요.'):tr('위스키 상세에 별명과 함께 보여요.')}</span><i>${S.rv.length}/60</i></p></div>`;
   const hasA=Object.keys(S.aroma).length>0,hasB=S.body!=null,ok=S.part==='aroma'?hasA:S.part==='taste'?hasB:hasA&&hasB;
   const chip=([k,v])=>{const s=S[S.part][k]||0;return `<button data-k="${k}" data-s="${s}" aria-label="${tr(v[0])} ${tr(['선택 안 함','느껴짐','강하게'][s])}">${tr(v[0])}${v[1]?` <small>${tr(v[1])}</small>`:''}${s===2?` <small>${tr('강하게')}</small>`:''}</button>`};
   const body=S.part==='fin'?`<div class="grp"><h2>${tr('마신 뒤에 남은 느낌')}</h2><div class="chips">${FIN.map(f=>`<button data-f="${f}" data-s="${S.fin.has(f)?1:0}" aria-pressed="${S.fin.has(f)}">${tr(f)}</button>`).join('')}</div></div>${extra()}`
@@ -1809,7 +1803,6 @@ document.addEventListener('input',e=>{if(e.target.id==='cin')S.cd=e.target.value
 const noauth=()=>{if(S.auth==='agree'&&S.joining){S.joining=false;rpc('leave_planet',{keep:false}).then(signout).then(()=>{S.auth=null;S.keep=true;render()});return}const a=S.auth,dc=a==='doc'&&`[data-doc="${S.doc}"]`;if(dc&&S.db){ask(S.db);$('#auth '+dc)?.focus({preventScroll:true});return}const f=dc||{save:'#next',agree:S.sv?'#next':'.oa button',nick:'#nick',sort:'#sortb',filter:'#filtb',del:'#del',bye:'#bye'}[a];S.auth=null;S.keep=true;render();if(f)$(f)?.focus({preventScroll:true})},ask=v=>{$('#toast').classList.remove('on');S.auth=v;S.keep=true;render();$('#auth .box').focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.auth){noauth();return}if(e.key==='Escape'&&S.lm){S.lm=false;render();$('#lang')?.focus()}else if(e.key==='Escape'&&S.tip&&$('#tipbox')){seen();render();$('#tip')?.focus()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.auth&&(e.target.id==='auth'||b?.id==='authx')){noauth();return}if(!b){const t=S.tip&&!e.target.closest('.tip');if(t)seen();if(S.lm&&!e.target.closest('.lg')){S.lm=false;render()}else if(t)render();return}const d=b.dataset;if(b.id==='nick'){S.nk=NICK;ask('nick');$('#nk').select();return}if(b.closest('#nf'))return;if(b.id==='next'&&S.part==='fin'&&badrv(S.rv)){S.re=true;S.keep=true;render();$('#rv').focus();return}if(b.id==='next'&&S.part==='fin'&&!S.me){ask('save');return}
-  if(d.rp){S.rp=+d.rp;document.querySelectorAll('[data-rp]').forEach(x=>{const on=x===b;x.dataset.s=on?1:0;x.setAttribute('aria-pressed',on)});const t=$('#rv');t.placeholder=tr(RP[S.rp][1]);t.focus();return}
   if(b.id==='sortb'||b.id==='filtb'){ask(b.id==='sortb'?'sort':'filter');return}
   if('dk' in d){S.dk=d.dk;render();$(`.pads [data-dk="${d.dk}"]`)?.focus({preventScroll:true});return}
   if(d.so){S.so=d.so;noauth();return}
