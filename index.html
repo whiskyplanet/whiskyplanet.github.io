@@ -991,7 +991,16 @@ const I18={
 const tr=(k,v)=>{const s=LG==='ko'?k:I18[k]?.[LG==='en'?0:1]??k;return v?s.replace(/\{(\w+)\}/g,(_,q)=>v[q]):s};
 const NM={'라프로익10':['Laphroaig 10','ラフロイグ10年'],'라가불린16':['Lagavulin 16','ラガヴーリン16年'],'탈리스커10':['Talisker 10','タリスカー10年'],'조니워커 블랙':['Johnnie Walker Black','ジョニーウォーカー ブラック'],'맥캘란12 셰리오크':['Macallan 12 Sherry Oak','マッカラン12年 シェリーオーク'],'메이커스 마크':['Maker’s Mark','メーカーズマーク'],'발베니12 더블우드':['Balvenie 12 DoubleWood','バルヴェニー12年 ダブルウッド'],'글렌모렌지 오리지널':['Glenmorangie Original','グレンモーレンジィ オリジナル'],'글렌피딕12':['Glenfiddich 12','グレンフィディック12年'],'산토리 가쿠빈':['Suntory Kakubin','サントリー角瓶'],'오반14':['Oban 14','オーバン14年'],'아란10':['Arran 10','アラン10年'],'제임슨':['Jameson','ジェムソン']};
 const wn=n=>LG==='ko'?n:NM[n]?.[LG==='en'?0:1]??n;
-const key=q=>q.replace(/[\s'’]/g,'').toLowerCase(),found=(w,k)=>[w.n,...(NM[w.n]||[])].some(t=>key(t).includes(k));
+const key=q=>q.replace(/[\s'’]/g,'').toLowerCase();
+const AKA={'산토리 가쿠빈':['角瓶','角ハイボール','가쿠'],'야마자키12':['山崎12'],'히비키 하모니':['響 ハーモニー','響'],'산토리 치타':['知多'],'요이치 싱글몰트':['余市'],'요이치10':['余市10'],'요이치 그란데':['余市 グランデ'],'메이커스 마크':['메이커스막'],'글렌드로낙12':['글렌드로나크12'],'글렌드로낙15':['글렌드로나크15'],'쿨일라12':['카올일라12'],'닛카 프롬 더 배럴':['니카 프롬더배럴'],'기원 호랑이':['기원 타이거'],'기원 독수리':['기원 이글']};
+const JI='ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ',JV='ㅏㅐㅑㅐㅓㅐㅕㅐㅗㅘㅙㅙㅛㅜㅝㅙㅟㅠㅡㅢㅣ',JF=['','ㄱ','ㄱ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const fold=t=>t.replace(/[^ㄱ-ㆎ]+/g,v=>v.normalize('NFKC')).toLowerCase().replace(/[\s'’`.,·・&\-]/g,'').replace(/(\d)(년산?|녀|ㄴ|年|yo|years?(old)?|y$)/g,'$1').replace(/위스키|whiske?y|ウイスキー|ウィスキー|라벨$|label$/g,'').replace(/[가-힣]/g,c=>{const n=c.charCodeAt(0)-44032;return JI[n/588|0]+JV[(n%588)/28|0]+JF[n%28]});
+const NF=new Map,forms=w=>{const a=[w.n,...(NM[w.n]||[]),...(AKA[w.n]||[])],k=a.join('|');let v=NF.get(k);if(!v)NF.set(k,v=a.map(fold));return v};
+const parts=q=>q.replace(/(\d)\s*(년산?|年|yo|years?(\s*old)?|y)(?=\s|$)/gi,'$1 ').split(/\s+/).flatMap(t=>fold(t).match(/\d+|\D+/g)||[]);
+const typo=(t,s,m)=>{let a=Array(s.length+1).fill(0);for(let i=1;i<=t.length;i++){const b=[i];for(let j=1;j<=s.length;j++)b[j]=Math.min(a[j-1]+(t[i-1]!==s[j-1]),a[j]+1,b[j-1]+1);a=b}return Math.min(...a)<=m};
+const seek=q=>{if(!key(q))return W;const k=fold(q);if(!k)return W.filter(w=>[w.n,...(NM[w.n]||[])].some(t=>key(t).includes(key(q))));
+  const p=parts(q),hit=f=>W.filter(w=>forms(w).some(f)),a=hit(t=>t.includes(k)||p.length&&p.every(v=>t.includes(v)));if(a.length||!p.some(v=>/\D/.test(v)&&v.length>4))return a;
+  return hit(t=>p.every(v=>/\d/.test(v)||v.length<5?t.includes(v):typo(v,t,v.length>9?2:1)))};
 const FF=()=>LG==='ja'?'"Pretendard JP",Pretendard,"Yu Gothic",sans-serif':'Pretendard,"Malgun Gothic",sans-serif';
 const REG={scotch:['스카치','#ffd45e'],bourbon:['버번','#ff8f70'],ireland:['아이리시','#b9e46a'],japan:['일본','#ff7ac8'],korea:['한국','#7fe0e6'],other:['대만·기타','#d3bcff']},SUB={speyside:'스페이사이드',highland:'하이랜드',islay:'아일라'},HOME={'제임슨':'ireland','제임슨 블랙 배럴':'ireland','부쉬밀10':'ireland','부쉬밀 블랙 부쉬':'ireland','레드브레스트12':'ireland','틸링 스몰 배치':'ireland','기원 호랑이':'korea'};
 const gp=w=>SUB[w.r]?'scotch':w.r==='other'&&HOME[w.n]||(REG[w.r]?w.r:'other');
@@ -1575,7 +1584,7 @@ function drawMap(){
   el.onkeydown=e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k&&S.d3){e.preventDefault();C.ty+=k[0];C.tp=Math.max(-1,Math.min(1,C.tp+k[1]*.3));C.tv=Math.max(-.9,Math.min(.9,C.tv+k[1]));kick()}else if(!S.d3&&(k||/^[-+=]$/.test(e.key))){e.preventDefault();if(k)slide(-Math.sign(k[0])*60,-Math.sign(k[1])*60);else put(aim([C.bx,C.by],C.zoom*(e.key==='-'?.8:1.25)));kick()}};
   for(const v of NB.values())if(v.at==null){v.at=performance.now();v.cam=!S.open}if(S.fresh)C.born=performance.now();sky(performance.now());kick();
 }
-const hits=q=>{const k=key(q);if(!k)return'';const l=W.filter(w=>found(w,k)).slice(0,6);return l.length?`<ul class="list">${l.map(w=>`<li><button data-open="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${tr('{n}명',{n:w.c.toLocaleString()})}</small></button></li>`).join('')}</ul>`:`<p class="mute">${tr('아직 없는 위스키예요. 등록에서 추가할 수 있어요.')}</p>`};
+const hits=q=>{if(!key(q))return'';const l=seek(q).slice(0,6);return l.length?`<ul class="list">${l.map(w=>`<li><button data-open="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${tr('{n}명',{n:w.c.toLocaleString()})}</small></button></li>`).join('')}</ul>`:`<p class="mute">${tr('아직 없는 위스키예요. 등록에서 추가할 수 있어요.')}</p>`};
 function mini(el,pts){
   const w=el.clientWidth,h=el.clientHeight,bx=[];el.setAttribute('viewBox',`0 0 ${w} ${h}`);
   el.innerHTML=dash(w,h)+pts.map(p=>{const[x,y]=pos(p,w,h),tw=[...(p.t||'')].reduce((n,k)=>n+(k>'\u2fff'?12:7.5),0),lx=Math.max(tw/2+4-x,Math.min(0,w-4-tw/2-x)),sd=!p.all&&pts.some(a=>a.all&&Math.hypot(a.x-p.x,a.y-p.y)<2.5);
@@ -1592,14 +1601,14 @@ const lang=()=>`<span class="lg"><button id="lang" aria-haspopup="true" aria-exp
 const how=(hasA,hasB)=>{const p=S.part;
   return p!=='fin'||hasA&&hasB?'':`<p class="must">${tr('향과 무게감을 골라야 등록할 수 있어요.')}</p>`};
 const P={aroma:'향',taste:'맛',fin:'피니시'},ASK={aroma:'어떤 향이 났나요?',taste:'어떤 맛이 느껴졌나요?',fin:'피니시는 어땠나요?'};
-const nk=t=>key(t).replace(/(\d)(년산?|年|yo|years?(old)?)/g,'$1'),names=w=>[w.n,...(NM[w.n]||[])].map(nk),same=(w,q)=>names(w).includes(nk(q));
-const like=q=>{const k=nk(q);return k.length<2?'':(l=>l.length?`<h2>${tr('혹시 이 위스키인가요?')}</h2><ul class="list">${l.map(w=>`<li><button data-w="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${ct(w)}</small></button></li>`).join('')}</ul>`:'')(W.filter(w=>names(w).some(t=>t.includes(k)||k.includes(t))).slice(0,3))},ready=()=>S.nn.trim()&&S.nr&&!W.some(w=>same(w,S.nn));
+const same=(w,q)=>{const k=fold(q);return!!k&&forms(w).includes(k)};
+const like=q=>{const k=fold(q);return key(q).length<2||!k?'':(l=>l.length?`<h2>${tr('혹시 이 위스키인가요?')}</h2><ul class="list">${l.map(w=>`<li><button data-w="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${ct(w)}</small></button></li>`).join('')}</ul>`:'')([...new Set([...seek(q),...W.filter(w=>forms(w).some(t=>k.includes(t)))])].slice(0,3))},ready=()=>S.nn.trim()&&S.nr&&!W.some(w=>same(w,S.nn));
 const chev=ico('chevron_right','ch');
 const ct=w=>{const g=REG[gp(w)][0],k=kd(w);return w.u?tr('산지 확인 중'):tr(g)+(k&&k!==g?' · '+tr(k):'')};
 const item=(w,end,mine)=>`<li><button data-w="${esc(w.n)}"><span class="nm nd"><b><i class="dot" style="background:${REG[gp(w)][1]}"></i>${esc(wn(w.n))}</b><small>${ct(w)}${mine?`<em>${tr('내가 등록함')}</em>`:''}</small></span>${end}${chev}</button></li>`;
 const SO={c:'기록 많은 순',h:'지금 인기순',n:'이름순'},FA=[['y','향','섬세','스모키'],['z','맛','달콤','스파이시'],['x','무게감','라이트','리치']];
 const nof=()=>{S.fl={};S.mf=''},fcount=()=>FA.filter(([k])=>S.fl[k]).length+(S.me&&S.mf?1:0);
-const pick=q=>{const k=key(q),H=HOT.map(x=>x[0]),h=w=>H.length-(H.indexOf(w.n)+1||H.length+1);return W.filter(w=>found(w,k)&&(!S.ar||gp(w)===S.ar&&!w.u)&&FA.every(([a])=>!S.fl[a]||w[a]*S.fl[a]>=1)&&(!S.me||!S.mf||!!my[w.n]===(S.mf==='y'))).sort((a,b)=>S.so==='n'?wn(a.n).localeCompare(wn(b.n),LG,{numeric:true}):(S.so==='h'?h(b)-h(a):0)||b.c-a.c)};
+const pick=q=>{const H=HOT.map(x=>x[0]),h=w=>H.length-(H.indexOf(w.n)+1||H.length+1);return seek(q).filter(w=>(!S.ar||gp(w)===S.ar&&!w.u)&&FA.every(([a])=>!S.fl[a]||w[a]*S.fl[a]>=1)&&(!S.me||!S.mf||!!my[w.n]===(S.mf==='y'))).sort((a,b)=>S.so==='n'?wn(a.n).localeCompare(wn(b.n),LG,{numeric:true}):(S.so==='h'?h(b)-h(a):0)||b.c-a.c)};
 const rows=q=>{const l=pick(q),f=fcount(),nar=f||S.ar;
   const t=esc(q.trim()),add=t&&!nar&&!W.some(w=>same(w,q))?`<button class="newb" data-new="1">${ico('add')}<span><b>${tr('“{q}” 직접 추가하기',{q:t})}</b><small>${tr(l.length?'찾는 위스키가 위에 없을 때 눌러주세요.':'직접 추가하면 바로 맛을 기록할 수 있어요.')}</small></span>${chev}</button>`:'';
   if(!l.length&&!nar)return(t?`<p class="none">${tr('“{q}” 검색 결과가 없어요.',{q:t})}</p>`:'')+add;
