@@ -264,7 +264,6 @@ html:lang(ja) :is(p,h1,h2){line-break:strict;word-break:auto-phrase}
 .tb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 22px;-webkit-mask:linear-gradient(#000 calc(100% - 14px),#0000);mask:linear-gradient(#000 calc(100% - 14px),#0000);scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}
 .tb,.tb :is(p,h3,b,span,li){font-size:13px;line-height:1.65}
 .tb{color:var(--mute)}
-.tb h3{font-weight:600;color:var(--go);margin:20px 0 10px}
 .tb ol,.tb ul{list-style:none;margin:0;padding:0;display:grid}
 .tb ol{gap:14px}
 .tb ol li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}
@@ -272,24 +271,6 @@ html:lang(ja) :is(p,h1,h2){line-break:strict;word-break:auto-phrase}
 .tb li>i svg{width:22px;height:22px}
 .tb li b{display:block;font-weight:600;color:var(--ink)}
 .tb li span{display:block;color:var(--mute)}
-.gm{position:relative;height:132px;border-radius:12px;background:linear-gradient(#303030,#303030) 50% 50%/1px calc(100% - 76px) no-repeat,linear-gradient(#303030,#303030) 50% 50%/calc(100% - 156px) 1px no-repeat,#000}
-.gm p{position:absolute;color:var(--mute);text-align:center;white-space:nowrap}
-.gm p b{color:var(--ink);font-weight:600}
-.gm p:nth-of-type(1),.gm p:nth-of-type(2){left:50%;transform:translateX(-50%)}
-.gm p:nth-of-type(1){top:8px}
-.gm p:nth-of-type(2){bottom:8px}
-.gm p:nth-of-type(-n+2) b{margin-right:5px}
-.gm p:nth-of-type(n+3){top:50%;transform:translateY(-50%)}
-.gm p:nth-of-type(n+3) b{display:block}
-.gm p:nth-of-type(3){left:12px}
-.gm p:nth-of-type(4){right:12px}
-.gm svg{position:absolute;color:var(--go)}
-.gm .b1{width:11px;height:29px;left:57%;top:24%}
-.gm .b2{width:7px;height:18px;left:63%;top:32%}
-.gm .b3{width:7px;height:18px;left:38%;top:56%;color:var(--mute)}
-.tb ul{gap:4px;margin-top:14px}
-.tb ul li{position:relative;padding-left:12px}
-.tb ul li::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--go)}
 @media(max-width:600px){:lang(en) .pads button{font-size:13px;padding:0 8px}:is(:lang(en),:lang(ja)) .pads{column-gap:6px}}
 .logo #home{position:relative;display:block;min-height:0;letter-spacing:inherit;line-height:inherit;white-space:nowrap}
 .logo #home::before{content:"";position:absolute;inset:-12px -6px -6px}
@@ -388,13 +369,14 @@ svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}
 body:not(.full) .tip{max-height:calc(100% - 92px)}
 @media(max-width:899px){.tip{top:72px;right:16px;width:auto;max-width:456px;margin:0 auto}.full .tip{max-height:calc(100% - 162px)}}
 @media(min-width:900px){.tip,.full .tip,body:not(.full) .tip{left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100% - 48px);box-shadow:0 0 0 200vmax #0009,0 12px 40px #000}}
-@media(min-width:900px) and (max-height:760px){.tb h3{margin:14px 0 7px}.tb ol{gap:9px}.gm{height:116px}.tb ul{margin-top:10px;gap:2px}}
+@media(min-width:900px) and (max-height:760px){.tb h3{margin:14px 0 7px}.tb ol{gap:9px}.gpic{margin:10px 0 12px}}
 #auth{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#000c;overflow-y:auto}
 #auth[hidden]{display:none}
 .box{position:relative;width:min(360px,100%);padding:44px 24px 28px;border-radius:18px;text-align:center;outline:0}
-.box .x{position:absolute;right:8px;top:8px;margin:0;border-radius:12px}
+.box .x{position:absolute;z-index:2;right:4px;top:4px;width:52px;height:52px;margin:0;border-radius:12px}
+.box .x:hover{background:#ffffff14}
 .pad.in{width:min(360px,100%);margin:auto;padding-top:56px;text-align:center}
-.lgo img{display:block;width:min(100%,320px);height:auto;margin:-24px auto 0;mix-blend-mode:screen}
+.lgo img{display:block;width:min(100%,320px);height:auto;margin:-24px auto 0;mix-blend-mode:screen;pointer-events:none}
 .lgo+.why{margin-top:0}
 .cnt{display:grid;gap:4px;margin-top:28px;font-size:14px}
 .cnt .num{font-size:38px;line-height:1.15}
@@ -586,7 +568,7 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 .ckr .vw{flex:none;min-width:44px;text-align:right;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .box>.go{width:100%;min-height:50px;margin-top:18px;font-size:14px;font-weight:600}
 .why a{color:var(--go);text-underline-offset:3px}
-.lnk{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.lnk{display:flex;justify-content:center;gap:4px;margin:14px 0 -10px}
 .lnk button{padding:0 8px;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .docs{margin:18px 0 0;padding:0 0 0 16px;text-align:left;font-size:14px;line-height:1.65;color:#d0d0d0}
 .docs li{margin-top:8px}
@@ -611,6 +593,28 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 .revs span.rr{outline:0}
 #toast{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100% - 40px);width:max-content;padding:12px 18px;border-radius:12px;background:#e8e8e8;color:#0a0a0a;font-size:14px;font-weight:500;line-height:1.45;text-align:center;transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 body.busy .go{opacity:.6;pointer-events:none}
+.tip,.full .tip{--ink:#141414;--mute:#5c5c5c;--go:#1261c4;--line:#dcdfe4;background:#fff;color:var(--ink);color-scheme:light}
+.tip h2{font-size:16px}
+.tb,.tb :is(p,h3,b,span,li){font-size:12px}
+.tip .row{padding:8px 8px 4px 20px}
+.gt{display:flex;gap:18px}
+.gt button{position:relative;min-height:44px;font-size:14px;font-weight:500;color:var(--mute)}
+.gt [aria-selected=true]{color:var(--ink);font-weight:600}
+.gt [aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;border-radius:1px;background:var(--go)}
+.tb h2{margin:8px 0 4px;line-height:1.4;color:var(--ink)}
+.gpic{display:block;width:100%;margin:14px 0 16px;border-radius:12px;background:radial-gradient(circle at 64% 38%,#16233c,#05070d 70%)}
+.gpic .gk{font-size:13px;font-weight:600;stroke:none}
+.tb li>i{font:600 14px var(--f)}
+.gpic text{font:500 11px var(--f);stroke:#070b14;stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+@media(prefers-reduced-motion:no-preference){.gdash{animation:gd 1.2s linear infinite}}
+@keyframes gd{to{stroke-dashoffset:-16}}
+.tb ol{gap:11px}
+.tb li>i{background:#eef1f5;color:#4a4a4a}
+.tb{scrollbar-color:#c4c8ce #0000}
+.hw{position:relative;z-index:8;display:flex}
+#hint{position:absolute;top:calc(100% + 4px);right:-42px;width:max-content;max-width:calc(100vw - 32px);min-height:40px;padding:8px 14px;border-radius:10px;background:#e8e8e8;color:#0a0a0a;font-size:13px;font-weight:500;line-height:1.4;box-shadow:0 6px 20px #0008;animation:hin .35s ease .6s both}
+#hint::before{content:"";position:absolute;right:58px;top:-5px;width:12px;height:12px;border-radius:2px;background:inherit;transform:rotate(45deg)}
+@keyframes hin{from{opacity:0;transform:translateY(-6px)}}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -781,6 +785,31 @@ const I18={
 '(실제로는 광고가 있을 때만)':['(shown only when there is an ad)','（広告があるときだけ表示）'],
 '위스키 플래닛':['WHISKY PLANET','WHISKY PLANET'],
 '이용방법':['How it works','使い方'],
+'궁금한 위스키가 어떤 맛으로 분류되는지 한눈에 보여주는 위스키 지도예요.':['A whisky map that shows at a glance how any whisky is placed by taste.','気になるウイスキーがどんな味に分類されるか、ひと目でわかるウイスキーマップです。'],
+'궁금한 위스키를 찾아보세요':['Look up a whisky you’re curious about','気になるウイスキーを探してみましょう'],
+'스모키한지 섬세한지, 가벼운지 묵직한지 보여요.':['See if it is smoky or delicate, light or rich.','スモーキーか繊細か、軽めか重めかが見えます。'],
+'전 세계 애호가의 기록으로 정해져요':['Placed by whisky lovers worldwide','世界中の愛好家の記録で決まります'],
+'테이스팅 기록을 모아 평균 낸 자리예요.':['Each spot is the average of their tasting notes.','テイスティング記録を集めて平均した場所です。'],
+'지도는 지금도 바뀌고 있어요':['The map keeps changing','マップは今も変わり続けています'],
+'기록이 쌓일 때마다 자리가 움직이고 병도 커져요.':['With every note, spots shift and bottles grow.','記録が増えるたびに場所が動き、ボトルも大きくなります。'],
+'마신 위스키, 이렇게 기록해요':['How to log a whisky you tried','飲んだウイスキーはこう記録します'],
+'아래 메뉴에서 기록을 누르면 시작돼요. 로그인이 필요해요.':['Tap Log in the menu below to start. You need to sign in.','下のメニューの「記録」を押すと始まります。ログインが必要です。'],
+'마신 위스키 고르기':['Pick the whisky you had','飲んだウイスキーを選ぶ'],
+'목록에 없으면 직접 추가할 수 있어요.':['Not on the list? You can add it.','リストになければ自分で追加できます。'],
+'향과 맛 누르기':['Tap the aromas and tastes','香りと味を押す'],
+'얼마나 묵직했는지도 함께 골라요.':['Choose how rich it felt, too.','どれくらい重かったかも選びます。'],
+'피니시 고르기':['Pick the finish','フィニッシュを選ぶ'],
+'마신 뒤 남은 느낌이에요. 한줄평은 선택이에요.':['What lingers after a sip. A one-line review is optional.','飲んだあとに残る感じです。ひとことは任意です。'],
+'궁금한 위스키':['Your pick','気になるウイスキー'],
+'누르기 전':['Not tapped','押す前'],
+'한 번 · 느껴짐':['Once · noticeable','1回・感じる'],
+'두 번 · 강하게':['Twice · strong','2回・強く'],
+'취향 찾기':['Find your taste','好みを探す'],
+'위스키 기록하기':['Log a whisky','ウイスキーを記録'],
+'내 위스키 취향은 우주 어디쯤일까요?':['Where in the universe is your whisky taste?','あなたのウイスキーの好みは宇宙のどのあたり？'],
+'내 느낌과 모두의 평균을 바로 비교해줘요.':['Compare your take with the average right away.','自分の感想とみんなの平均をすぐに比べられます。'],
+'맛이 가까운 위스키':['Close in taste','味が近いウイスキー'],
+'처음이신가요? 이용방법을 확인해보세요.':['New here? See how it works.','はじめてですか？使い方をご覧ください。'],
 '당신만의 위스키 세계를 발견하세요.':['Discover Your Whisky Universe.','Discover Your Whisky Universe.'],
 '세상의 모든 위스키와 당신의 취향을 연결하다.':['Connecting every whisky in the world with your taste.','世界中のウイスキーと、あなたの好みをつなぐ。'],
 '미국':['USA','アメリカ'],'스코틀랜드':['Scotland','スコットランド'],'아일랜드':['Ireland','アイルランド'],'대만':['Taiwan','台湾'],'인도':['India','インド'],'종류':['Type','種類'],'도수':['ABV','度数'],'확인 중':['To be confirmed','確認中'],'병마다 달라요':['Varies by bottle','ボトルごとに異なる'],'싱글 팟 스틸':['Single pot still','シングルポットスチル'],'그레인':['Grain','グレーン'],'한 번 누르면 느껴짐, 두 번 누르면 강하게 느껴짐':['Tap once if you noticed it, twice if strong','1回押すと感じた、2回押すと強く感じた'],'해당하는 느낌을 모두 골라주세요':['Pick all that apply','当てはまるものをすべて選んでください'],
@@ -805,28 +834,14 @@ const I18={
 '단맛이 은은하게 느껴졌어요.':['It was a little sweet.','ほんのり甘く感じた。'],
 '단맛이 아주 진하게 느껴졌어요.':['It was very sweet.','とても甘く感じた。'],
 
-'새로운 기록이 추가되었습니다.':['A new note was added.','新しい記録が追加されました。'],
+'새로운 위스키 기록 추가':['New whisky note added','新しいウイスキー記録を追加'],
+'새로운 위스키가 추가되었어요.':['A new whisky was added.','新しいウイスキーが追加されました。'],
 '첫 기록이 추가되었습니다.':['The first note was added.','最初の記録が追加されました。'],
 '지금 인기 있는 위스키':['Popular right now','いま人気のウイスキー'],
 '순위 접기':['Close ranking','ランキングを閉じる'],
 '{n}계단 상승':['Up {n}','{n}ランク上昇'],
 '{n}계단 하락':['Down {n}','{n}ランク下降'],
 '순위 그대로':['No change','変動なし'],
-'함께 만드는 위스키 세계관':['Our shared whisky universe','みんなでつくるウイスキーの世界'],
-'위스키를 마시고 느낀 맛과 경험을 남겨주세요. 여러 사람의 위스키 기록이 모여 하나의 지도가 돼요.':['Share the taste and experience of a whisky you’ve had. Everyone’s notes form one map.','飲んで感じた味と体験を残してください。みんなの記録がひとつの地図になります。'],
-'이렇게 기록해요':['How to add a note','記録のしかた'],
-'마신 위스키 고르기':['Pick a whisky you’ve had','飲んだウイスキーを選ぶ'],
-'느낀 그대로 고르기':['Choose what you tasted','感じたまま選ぶ'],
-'향, 맛, 무게감, 피니시(여운)를 눌러주세요.':['Tap the aroma, taste, body and finish.','香り、味、重さ、余韻を選びます。'],
-'지도에서 확인하기':['See it on the map','マップで確かめる'],
-'내 맛과 모두의 평균을 비교해보세요.':['Compare with everyone’s average.','みんなの平均と比べられます。'],
-'지도는 이렇게 봐요':['How to read the map','マップの見かた'],
-'연기 향':['like a campfire','煙の香り'],
-'꽃, 과일 향':['flowers, fruit','花や果物の香り'],
-'가벼운 맛':['easy to sip','軽い味わい'],
-'묵직한 맛':['full-bodied','重い味わい'],
-'병이 클수록 기록이 많은 위스키예요.':['A bigger bottle means more notes.','大きいボトルほど記録が多いです。'],
-'가까이 있는 병끼리는 맛이 비슷해요.':['Bottles close together taste alike.','近くにあるボトルは味が似ています。'],
 '내 위스키 경험 기록하기':['Add a tasting note','テイスティングノートを記録する'],
 '위스키 기록이 모였어요':['whisky notes so far','件のウイスキー記録が集まりました'],
 '로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.':['Log in to put your note on the map and keep it safe.','ログインすると、記録をマップに載せて保存できます。'],
@@ -862,7 +877,6 @@ const I18={
 '“{q}” 검색 결과가 없어요.':['We couldn’t find “{q}”.','「{q}」が見つかりませんでした。'],
 '직접 추가하면 바로 맛을 기록할 수 있어요.':['Add it and start your note right away.','追加すると、すぐに味を記録できます。'],
 '목록에 없는 위스키 추가':['Add a whisky','ウイスキーを追加'],
-'목록에 없으면 직접 추가할 수 있어요.':['Not listed? You can add it.','なければ自分で追加できます。'],
 '정렬':['Sort by','並び替え'],
 '기록 많은 순':['Most notes','記録が多い順'],
 '지금 인기순':['Trending now','いま人気順'],
@@ -1083,7 +1097,9 @@ const W=[
  ["기원 독수리","KI ONE Eagle",7,72,2.3,-2.3,1.4,[6,12,0,16],0],
  ["기원 유니콘","KI ONE Unicorn",7,133,2.0,3.1,1.9,[14,9,3,1],0],
  ["기원 시그니처","KI ONE Signature",7,38,3.0,-0.9,1.4,[6,4,5,16],0],
- ["김창수 위스키 김포 2026","Kimchangsoo Whisky Gimpo 2026",7,17,2.6,2.0,1.5,[10,8,7,9],0]
+ ["김창수 위스키 김포 2026","Kimchangsoo Whisky Gimpo 2026",7,17,2.6,2.0,1.5,[10,8,7,9],0],
+ ["요이치10","Nikka Single Malt Yoichi 10",6,3,1.7,3.7,1.2,[14,15,5,11],0],
+ ["요이치 그란데","Nikka Single Malt Yoichi Grande",6,1,2.5,4.5,1.8,[14,6,1,9],0]
 ].map(([n,en,r,c,x,y,z,f,ty])=>{NM[n]??=[en,en];return{n,r:ZONE[r],c:0,x,y,z,s:0,f:[],ty}});
 
 const FW={'긴 여운':[.6,0,0],'짧은 여운':[-.6,0,0],'부드러운':[0,-.6,-.4],'복합적인':[.6,0,0],'깔끔한':[-.6,-.3,0],'따뜻한':[.3,0,.8],'드라이한':[0,0,.6]};
@@ -1098,7 +1114,7 @@ const TW={sweet:['단맛','',[-3,-4.5]],sour:['새콤한 맛','',[-1,-2]],nutty:
 const BODY=[['아주 가벼움',-4],['가벼움',-2],['중간',0],['묵직함',2],['아주 묵직함',4]];
 const GR={smoke:'훈연',fresh:'산뜻',sweet:'달콤',deep:'진함'}, FIN=['긴 여운','짧은 여운','부드러운','복합적인','깔끔한','따뜻한','드라이한'];
 
-const S={tab:'map',sub:null,part:'aroma',w:null,q:'',aroma:{},taste:{},body:null,fin:new Set,so:'c',fl:{},mf:'',mine:null,nn:'',nr:'',nw:null,open:null,fresh:null,reg:null,d3:true,ni:0,order:0,tip:true};try{S.tip=!localStorage.getItem('wp-guide')}catch{}
+const S={tab:'map',sub:null,part:'aroma',w:null,q:'',aroma:{},taste:{},body:null,fin:new Set,so:'c',fl:{},mf:'',mine:null,nn:'',nr:'',nw:null,open:null,fresh:null,reg:null,d3:true,ni:0,order:0,tip:false,hint:true};try{S.hint=!localStorage.getItem('wp-guide')}catch{}
 function calc(){
   const p=Object.entries(S.aroma);
   const v=p.map(([w,s])=>WORDS[w][3]?.[s-1]).filter(n=>n!=null);
@@ -1230,6 +1246,8 @@ const PHO={
  "글렌모렌지 오리지널":{"p":"79 110 106 102 94 94 90 90 86 88 92 104 128 158 189 216 236 251 259 263 263 259 259 255 251 251 248 244 244 240 240 236 236 232 232 236 240 244 248 244 75","c":-0.595},
  "에드라두어10":{"p":"133 141 141 145 137 137 149 149 149 154 154 158 158 182 230 303 347 376 388 392 388 388 388 388 388 388 388 388 384 384 384 380 380 380 376 376 372 372 360 343 101","c":-0.701,"k":"#1b1b1d","l":[214,112,36],"e":[0.15,0.14,0.12],"top":-0.501,"d":[["t","EDRADOUR",-628,48,"#d8c8a0","C",600],["t","EDRADOUR",-192,79,"#ffd8a050","C",700],["R",-28,481,"#f4ecd2"],["t","Scotland's Little Gem",14,42,"#a8242c","S",500,0,1],["t","EDRADOUR",87,139,"#1a1a1c","C",700],["o",232,0.5,85,"#8aa06a","#f4ecd2"],["g",[[-0.3,269],[-0.3,214],[-0.15,178],[0,214],[0.25,214],[0.25,269]],"#f6f2ea"],["t","The Distillery Edition",354,48,"#a8242c","S",500,0,1],["t","HIGHLAND SINGLE MALT SCOTCH WHISKY",402,42,"#1a1a1c","C",600],["L",444,"#a89a7a",0.8],["R",517,699,"#f4ecd2"],["A",10,608,103,"#1a1a1c","#b3202c"],["L",669,"#a89a7a",1]]},
  "요이치 싱글몰트":{"p":"19 135 139 135 135 124 124 127 127 127 139 208 266 297 313 320 320 320 317 313 313 313 313 313 313 309 309 309 309 309 309 309 305 305 305 301 301 309 313 309 120","c":-0.542,"k":"#1c2c50","l":[222,122,16],"e":[0.13,0.12,0.1],"top":-0.409,"d":[["t","NIKKA",-612,52,"#e6c98a","C",600],["R",-120,622,"#e9d6a8"],["t","NIKKA WHISKY",-62,35,"#a8242c","C",600,0,0,-0.3],["t","SINGLE MALT",2,64,"#1a1a1c","C",600,1.1,0,-0.24],["t","YOICHI",66,64,"#1a1a1c","C",600,1.1,0,-0.4],["t","余市",222,255,"#1a1a1c","J",700,1.5],["L",431,"#7a6a44",0.9],["L",483,"#7a6a44",0.8],["R",535,543,"#7a6a44"],["L",581,"#7a6a44",0.9]]},
+ "요이치10":{"p":"19 135 139 135 135 124 124 127 127 127 139 208 266 297 313 320 320 320 317 313 313 313 313 313 313 309 309 309 309 309 309 309 305 305 305 301 301 309 313 309 120","c":-0.542,"k":"#22386e","l":[150,74,22],"e":[0.13,0.12,0.1],"top":-0.409,"d":[["t","NIKKA",-612,52,"#e6c98a","C",600],["R",-160,440,"#e6d2a4"],["R",-160,-130,"#22386e"],["t","YOICHI",-72,72,"#1a1a1c","C",600,1.1,0,-0.36],["t","SINGLE MALT",-8,44,"#1a1a1c","C",600,1.1,0,-0.3],["t","余市",150,225,"#1a1a1c","J",700,1.4,0,-0.12],["t","10",285,120,"#1a1a1c","C",600,0,0,0.5],["R",370,440,"#22386e"]]},
+ "요이치 그란데":{"p":"19 135 139 135 135 124 124 127 127 127 139 208 266 297 313 320 320 320 317 313 313 313 313 313 313 309 309 309 309 309 309 309 305 305 305 301 301 309 313 309 120","c":-0.542,"k":"#2c4f86","l":[222,122,16],"e":[0.13,0.12,0.1],"top":-0.409,"d":[["t","NIKKA",-612,52,"#e6c98a","C",600],["R",-120,632,"#e4e9ef"],["t","NIKKA WHISKY",-68,35,"#a8863c","C",600,0,0,-0.3],["t","SINGLE MALT",-6,64,"#1a1a1c","C",600,1.1,0,-0.24],["t","YOICHI",58,64,"#1a1a1c","C",600,1.1,0,-0.4],["t","余市",212,240,"#1a1a1c","J",700,1.5],["R",352,456,"#1c2c50"],["t","Grande",404,82,"#e6c98a","S",500,0,1],["L",520,"#8a9bb0",0.8],["L",568,"#8a9bb0",0.6]]},
  "아란 셰리 캐스크":{"p":"116 144 144 136 116 116 116 136 176 244 275 303 319 327 327 327 327 327 327 327 327 327 323 323 323 323 323 323 323 323 323 323 323 323 323 323 323 323 319 307 80","c":-0.894,"k":"#d8c29a","l":[186,84,36],"e":[0.18,0.17,0.16],"top":-0.475,"d":[["R",-265,681,"#ebe3e2"],["t","Arran",-152,180,"#3a2a44","S",700,0.9,0,-0.42],["R",-80,-74,"#3a2a44",0.52],["t","Single Malt Scotch Whisky",-44,54,"#3a2a44","S",500,1.45],["R",-14,-8,"#3a2a44",0.52],["t","Non-Chill Filtered",82,48,"#3a2a44","S",500,0.8,0,-0.36],["t","Natural Colour",136,48,"#3a2a44","S",500,0.8,0,-0.42],["o",202,0.2,84,"#ebe3e2","#c08a5c",0.5],["o",202,0.11,42,"#ebe3e2","#c08a5c",0.5],["t","Sherry Cask",375,84,"#3a2a44","S",600,1.1,0,-0.24],["R",429,435,"#3a2a44",0.52],["L",489,"#3a2a4488",1],["L",537,"#3a2a4488",0.9],["L",585,"#3a2a4488",1]]},
  "아란 쿼터 캐스크":{"p":"36 138 138 138 112 112 98 116 170 228 268 295 308 313 317 313 313 313 308 308 304 304 304 304 304 304 304 304 299 299 299 299 299 299 295 295 299 295 295 272 116","c":-0.884,"k":"#d8c29a","l":[224,122,34],"e":[0.18,0.17,0.16],"top":-0.583,"d":[["R",-254,790,"#f3efe6"],["t","Arran",-127,201,"#1f5a68","S",700,0.9,0,-0.42],["R",-47,-40,"#1f5a68",0.52],["t","Single Malt Scotch Whisky",-7,60,"#1f5a68","S",500,1.45],["R",27,33,"#1f5a68",0.52],["t","Non-Chill Filtered",134,54,"#1f5a68","S",500,0.8,0,-0.36],["t","Natural Colour",194,54,"#1f5a68","S",500,0.8,0,-0.42],["o",268,0.2,94,"#f3efe6","#c08a5c",0.5],["o",268,0.11,47,"#f3efe6","#c08a5c",0.5],["t","Quarter Cask",462,94,"#1f5a68","S",600,1.1,0,-0.24],["R",522,529,"#1f5a68",0.52],["L",589,"#1f5a6888",1],["L",643,"#1f5a6888",0.9],["L",696,"#1f5a6888",1]]},
  "보모어15":{"p":"56 99 99 103 103 95 103 99 103 99 103 111 135 163 203 239 254 258 258 258 258 254 254 250 250 250 247 243 243 243 239 239 239 235 235 231 231 231 231 227 131","c":-0.584,"k":"#1d1d1f","l":[232,136,26],"e":[0.14,0.13,0.12],"top":-0.465,"d":[["g",[[-1.45,6],[-0.9,-54],[0,-89],[0.9,-54],[1.45,6],[1.45,608],[-1.45,608]],"#17181a","#5a5a5c"],["t","BOWMORE",78,143,"#fff","C",700],["t","ISLAY SINGLE MALT SCOTCH WHISKY",167,42,"#ddd","C",600],["A",15,292,131,"#fff"],["L",382,"#888",0.6],["orn",501,"#c9a552"],["orn",537,"#c9a552"]]},
@@ -1459,10 +1477,10 @@ function sky(now=0){
   const box0=el.getBoundingClientRect(),sh=$('.sheet'),hud=$('.hud'),foot=$('.foot'),T=(hud||$('.mrow')).getBoundingClientRect().bottom-box0.top;let cov=S.d3?box0.bottom-(foot||$('#gnb')).getBoundingClientRect().top:0,side=0;
   if(sh){const b=sh.getBoundingClientRect();if(b.width<w*.6)side=S.open?w-(b.left-box0.left):0;else cov=Math.max(cov,box0.bottom-b.top);if(sh.classList.contains('more')&&C.hold)[cov,side]=C.hold;else C.hold=[cov,side]}const lf=S.d3&&w>=1100&&!S.open?130:0;C.lf=calm?lf:(C.lf??lf)+(lf-(C.lf??lf))*e;
   if(calm||C.cov<0){C.cov=cov;C.side=side}C.cov+=(cov-C.cov)*e;C.side+=(side-C.side)*e;const vh=h-T-C.cov,vw=w-C.side;
-  g.fillStyle='#000';g.fillRect(0,0,w,h);
-  const cy=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch),HB=Math.min(vw*.56,vh*.92),H3=Math.min(vw*(vw<900?.5:.46),vh*1.2),V3=vh*(vw<900?.46:.46),uh=H3+(vw*.37-H3)*(1-C.f),uy=V3+(vh*.37-V3)*(1-C.f),SS=Math.max(uh,uy),D=4.2,sel=S.open&&by(S.open),th=S.d3&&sel?-(sel.x*cy+sel.z*sy)/5*uh*.85*C.zoom:0;C.hx+=(th-C.hx)*e;const bx=vw/2+C.lf+C.hx,tv=S.d3?(sel?sel.y/5*cp:C.tv):0;C.uy=uy;C.v+=(tv-C.v)*e;const by0=T+vh*(.5+.02*C.f)-(vw<900?4*C.f:0)+C.v*uy*C.zoom-(vw<900?C.sel*C.f*(LG==='en'?8:24):0);
+  g.fillStyle='#000';g.fillRect(0,0,w,h);nbStep(now);const[fn,fv]=nbCam();if(fv&&S.d3){const t=now-fv.at,k=Math.max(0,Math.min(1,t/900,(5300-t)/1300)),q=k*k*(3-2*k);fv.z??=C.zoom;C.zoom=fv.z*(1+.5*q)}
+  const cy=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch),HB=Math.min(vw*.56,vh*.92),H3=Math.min(vw*(vw<900?.5:.46),vh*1.2),V3=vh*(vw<900?.46:.46),uh=H3+(vw*.37-H3)*(1-C.f),uy=V3+(vh*.37-V3)*(1-C.f),SS=Math.max(uh,uy),D=4.2,sel=by(S.open||fn),th=S.d3&&sel?-(sel.x*cy+sel.z*sy)/5*uh*.85*C.zoom:0;C.hx+=(th-C.hx)*e;const bx=vw/2+C.lf+C.hx,tv=S.d3?(sel?sel.y/5*cp:C.tv):0;C.uy=uy;C.v+=(tv-C.v)*e;const by0=T+vh*(.5+.02*C.f)-(vw<900?4*C.f:0)+C.v*uy*C.zoom-(vw<900?C.sel*C.f*(LG==='en'?8:24):0);
   Object.assign(C,{uh,vw,vh,bx,by:by0});
-  if(!S.d3){if(S.open!==C.seen){C.seen=S.open;if(sel&&(Math.abs(sel.x/5-C.mx)*uh*C.zoom>vw*.44||Math.abs(sel.y/5-C.my)*uy*C.zoom>vh*.4))C.go=keep(sel.x/5,sel.y/5,C.zoom)}
+  if(!S.d3){if(fv&&sel&&!fv.go){fv.go=1;C.go=keep(sel.x/5,sel.y/5,Math.max(C.zoom,1.7))}if(S.open!==C.seen){C.seen=S.open;if(sel&&(Math.abs(sel.x/5-C.mx)*uh*C.zoom>vw*.44||Math.abs(sel.y/5-C.my)*uy*C.zoom>vh*.4))C.go=keep(sel.x/5,sel.y/5,C.zoom)}
     const q=C.go;if(q){C.mx+=(q.x-C.mx)*e;C.my+=(q.y-C.my)*e;C.zoom+=(q.z-C.zoom)*e;if(Math.abs(q.x-C.mx)+Math.abs(q.y-C.my)+Math.abs(q.z-C.zoom)<.004){C.mx=q.x;C.my=q.y;C.zoom=q.z;C.go=null}}}
   const X0=bx-C.mx*uh*C.zoom*(1-C.f),Y0=by0+C.my*uy*C.zoom*(1-C.f);
   const pr=(x,y,z)=>{x*=uh;y*=uy;z*=uh;const X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cp-Z*sp,Q=y*sp+Z*cp,k=(1+C.f*(D/(D-Math.min(2.4,Q/SS*.9))-1))*C.zoom;return[X0+X*k,Y0-Y*k,k,Q]};
@@ -1487,9 +1505,9 @@ function sky(now=0){
     return{o,p,H,born,c:[o.x/5*uh,o.y/5*uy,o.z/5*uh],w:w0,R:H*p[2]*Math.abs(cp)+w0*Math.abs(sp),off:!!(S.reg&&gp(o)!==S.reg||open&&o!==open&&!kin.includes(o))}}).sort((a,b)=>a.p[3]-b.p[3]);
   const GLOW=vw<600?3.4:4.5,nName=vw<600?9:vw<1000?14:18,nBot=Math.round(nName*2.2),near1=C.zoom>1?C.zoom**-.6:1;let morph=false;
   P.filter(v=>!v.off&&v.p[0]>-20&&v.p[0]<vw+20&&v.p[1]>T-20&&v.p[1]<T+vh+20).filter(v=>v.o.c>=1).sort((a,b)=>b.o.c-a.o.c||a.o.id-b.o.id).forEach((v,i)=>v.rk=i);
-  for(const v of P){const to=v.o===open||kin.includes(v.o)||S.fresh===v.o.n||v.rk<nName?1:v.rk<nBot?.55:0;v.o.b??=to;v.o.b+=(to-v.o.b)*e;if(Math.abs(to-v.o.b)<.01)v.o.b=to;else morph=true;v.b=v.o.b;const k=Math.max(.001,v.b*near1);v.H*=k;v.w=Math.max(5,v.w*k);v.R=Math.max(5,v.R*k)}
+  for(const v of P){const to=v.o===open||kin.includes(v.o)||S.fresh===v.o.n||NB.has(v.o.n)||v.rk<nName?1:v.rk<nBot?.55:0;if(nbHid(v.o,now)){v.o.b=v.b=0;v.hid=1;continue}v.o.b??=to;v.o.b+=(to-v.o.b)*e;if(Math.abs(to-v.o.b)<.01)v.o.b=to;else morph=true;v.b=v.o.b;const k=Math.max(.001,v.b*near1);v.H*=k;v.w=Math.max(5,v.w*k);v.R=Math.max(5,v.R*k)}
   const PB=P.filter(v=>v.b>.03);
-  for(const{o,p,b,off}of P)if(b<.5){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[gp(o)][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:o.c<1?.45:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');if(!lite){g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill()}g.fillStyle=c;g.beginPath();g.arc(0,0,lite?r+1:r,0,7);g.fill();if(lite){g.strokeStyle='#3a3e46';g.lineWidth=1;g.stroke()}if(S.me&&my[o.n]){g.strokeStyle=GO;g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
+  for(const{o,p,b,off,hid}of P)if(b<.5&&!hid){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[gp(o)][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:o.c<1?.45:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');if(!lite){g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill()}g.fillStyle=c;g.beginPath();g.arc(0,0,lite?r+1:r,0,7);g.fill();if(lite){g.strokeStyle='#3a3e46';g.lineWidth=1;g.stroke()}if(S.me&&my[o.n]){g.strokeStyle=GO;g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
   if(kin.length){const a=P.find(v=>v.o===open).p;g.strokeStyle=GO;g.lineWidth=1.8;g.lineCap='round';g.setLineDash([4,8]);g.shadowColor=GO;g.shadowBlur=lite?0:8;for(const k of kin){const b=P.find(v=>v.o===k).p;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([]);g.shadowBlur=0;g.lineCap='butt'}
   if(open&&open.c>=1){const v=P.find(v=>v.o===open),y=v.p[1]+v.H*v.p[2]*cp,A=v.w*2.1,B2=A*Math.max(.2,Math.abs(sp));g.save();g.shadowColor=GO;g.shadowBlur=lite?4:18;g.strokeStyle=lite?GO:'#b5dbff';g.lineWidth=2;g.beginPath();g.ellipse(v.p[0],y,A,B2,0,0,7);g.stroke();g.restore()}
   C.ads=[];C.fl=[];const fly=back=>{if(C.f>.6)ADS.forEach((a,i)=>{if(back){g.globalAlpha=open?.25:Math.min(1,(C.f-.6)*3);ship(g,a,i,pr,uh,vw>800);g.globalAlpha=1}})};const cam={cy,sy,cp,sp,X0,Y0,D,S:SS,f:C.f,zoom:C.zoom};if(!M3)fly(true);
@@ -1498,13 +1516,43 @@ function sky(now=0){
   for(const{o,p,R,w:bw,off,born,H}of P){g.globalAlpha=off?.22:1;
     if(!M3&&o.b>.03)bottle(g,o,p[0],p[1],H*p[2],0,'');
     if(born<1){g.strokeStyle=lite?GO:'#fff';g.lineWidth=2;g.globalAlpha=1-born;g.beginPath();g.arc(p[0],p[1],R+born*60,0,7);g.stroke()}
-    C.hit.push([o,p[0],p[1],off,R,bw])}
+    if(!nbHid(o,now))C.hit.push([o,p[0],p[1],off,R,bw])}
   g.globalAlpha=1;if(!M3)fly(false);
   F(13);for(const[t,x,y,side]of names){const l=tr(t),W2=g.measureText(l).width,X=Math.max(W2/2+8,Math.min(vw-W2/2-8,x+side*(W2/2+8)));if(!S.d3||free(X,y,W2)){g.fillStyle=lite?'#dcdee2e0':'#000000a8';g.beginPath();g.roundRect(X-W2/2-4,y-14,W2+8,19,4);g.fill()}word(l,X,y,lite?'#3a3e46':'#c4c4c4',!S.d3,1)}
-  for(const{o,p,R,off,rk}of[...PB].sort((a,b)=>(b.o===open)-(a.o===open)||(a.rk??999)-(b.rk??999)))if(!off&&(o===open||kin.includes(o)||rk<nName)){F(12,500);const two=LG!=='en'&&NM[o.n]?14:0,lw=g.measureText(NM[o.n]?.[0]||o.n).width*.3,on=(x,y,e=0)=>PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-x)<v.w+e&&Math.abs(v.p[1]-y)<v.R*.95+two/2),lo=p[1]+R+(o===open?30:16),hi=p[1]-R-7-two;if(o===open)plate(o,p[0],lo,1);else if(!PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-p[0])<v.w&&Math.abs(v.p[1]-p[1])<v.R*.95))(!on(p[0],lo-4+two/2,lw)&&plate(o,p[0],lo))||(!on(p[0],hi-4+two/2,lw)&&plate(o,p[0],hi))||rk<4&&plate(o,p[0],lo)}
+  const star=o=>o===open||NB.has(o.n);
+  for(const{o,p,R,off,rk}of[...PB].sort((a,b)=>star(b.o)-star(a.o)||(a.rk??999)-(b.rk??999)))if(!off&&(star(o)||kin.includes(o)||rk<nName)){F(12,500);const two=LG!=='en'&&NM[o.n]?14:0,lw=g.measureText(NM[o.n]?.[0]||o.n).width*.3,on=(x,y,e=0)=>PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-x)<v.w+e&&Math.abs(v.p[1]-y)<v.R*.95+two/2),lo=p[1]+R+(o===open?30:16),hi=p[1]-R-7-two;if(star(o))plate(o,p[0],lo,1);else if(!PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-p[0])<v.w&&Math.abs(v.p[1]-p[1])<v.R*.95))(!on(p[0],lo-4+two/2,lw)&&plate(o,p[0],lo))||(!on(p[0],hi-4+two/2,lw)&&plate(o,p[0],hi))||rk<4&&plate(o,p[0],lo)}
+  if(fv){const t=now-fv.at,k=Math.max(0,Math.min(1,t/700,(3600-t)/1100));if(k>0){g.fillStyle=lite?`rgba(220,222,226,${.6*k})`:`rgba(0,0,0,${.5*k})`;g.fillRect(0,0,w,h)}}
+  for(const{o,p}of P){const t=nbAt(o,now);if(t>=0&&t<4300)nova(g,p[0],p[1],t,REG[gp(o)][1],Math.max(.7,Math.min(1.25,Math.min(vw,vh)/430))*Math.max(.8,Math.min(1.2,p[2])),lite)}
   if(S.fresh&&now-C.born>900)S.fresh=null;
-  if(!calm&&(turn||S.d3||C.go||S.fresh||morph||Math.abs(C.ty*C.tf-C.yaw)+Math.abs(C.tp*C.tf-C.pitch)+Math.abs(C.tf-C.f)+Math.abs(tv-C.v)+Math.abs((S.open?1:0)-C.sel)+Math.abs(th-C.hx)/100+(Math.abs(cov-C.cov)+Math.abs(side-C.side))/100>.002))kick();
+  if(!calm&&(turn||S.d3||C.go||S.fresh||NB.size||morph||Math.abs(C.ty*C.tf-C.yaw)+Math.abs(C.tp*C.tf-C.pitch)+Math.abs(C.tf-C.f)+Math.abs(tv-C.v)+Math.abs((S.open?1:0)-C.sel)+Math.abs(th-C.hx)/100+(Math.abs(cov-C.cov)+Math.abs(side-C.side))/100>.002))kick();
 }
+// 별의 탄생: 지도에 없던 위스키가 처음 추가될 때. at: 시작 시각, me: 추가한 사람, cam: 그 자리로 화면이 다가감
+const NB=new Map,BT0=2000,still=()=>calm||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nbAt=(o,now)=>{const v=NB.get(o.n);return v&&v.at!=null?now-v.at:-1},nbHid=(o,now)=>NB.has(o.n)&&nbAt(o,now)<BT0+350;
+const nbCam=()=>{for(const[n,v]of NB)if(v.cam&&v.at!=null)return[n,v];return[]};
+const nbFree=()=>{for(const v of NB.values())v.cam=false};
+const nbSay=()=>toast('새로운 위스키가 추가되었어요.');
+function nbStep(now){if(NB.size&&still()){if([...NB.values()].some(v=>!v.said))nbSay();NB.clear();return}
+  for(const[n,v]of NB){if(v.at==null)continue;const t=now-v.at;
+    if(t>3000&&!v.said){v.said=true;nbSay()}
+    if(t>(v.me?5400:4300)){NB.delete(n);if(v.me)setTimeout(()=>{if(S.tab==='map'&&!S.sub&&!S.open&&!S.auth&&S.ad==null&&!S.find&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)&&by(n)){S.open=n;render()}})}}}
+function nova(g,x,y,t,hex,s,lite){
+  const cl=v=>Math.max(0,Math.min(1,v)),out=v=>1-(1-v)**3,rn=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v)};
+  const base=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),col=lite?mix(base,[20,24,40],.42):base,pale=lite?col:mix(base,[255,255,255],.65);
+  const halo=(r,a,m=col)=>{if(r<=0||a<=.004)return;const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,rgb(m,a));l.addColorStop(.35,rgb(col,a*.4));l.addColorStop(1,rgb(col,0));g.fillStyle=l;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  g.save();if(!lite)g.globalCompositeOperation='lighter';g.lineCap='round';
+  if(t<BT0+120){const a=cl(t/BT0);
+    for(let i=0;i<3;i++){const w=i*2.1+a*a*4,d=34*s*(1-a);const X=x+Math.cos(w)*d,Y=y+Math.sin(w)*d*.6,r=78*s*(1-a*.75),k=(lite?.16:.2)*Math.sin(Math.PI*cl(a*1.02));if(k>.004){const l=g.createRadialGradient(X,Y,0,X,Y,r);l.addColorStop(0,rgb(i===1&&!lite?[120,150,255]:col,k));l.addColorStop(1,rgb(col,0));g.fillStyle=l;g.beginPath();g.arc(X,Y,r,0,7);g.fill()}}
+    for(let i=0;i<110;i++){const d=rn(i)*.45,q=cl((a-d)/(1-d));if(q<=0||q>=1)continue;const R=(46+rn(i+200)*120)*s,w0=rn(i+400)*6.283,at=v=>{const k=1-v*v*(1.6-.6*v),w=w0+v*v*5.2;return[x+Math.cos(w)*R*k,y+Math.sin(w)*R*k*.72]},m=at(q),n=at(Math.max(0,q-.05));
+      g.strokeStyle=rgb(i%3?pale:col,Math.min(1,q*5)*(.35+.6*rn(i+600)));g.lineWidth=(.8+rn(i+800)*1.4)*(lite?1.25:1);g.beginPath();g.moveTo(n[0],n[1]);g.lineTo(m[0]+.01,m[1]);g.stroke()}
+    halo((6+26*a**3)*s,cl((a-.35)*1.5),pale)}
+  if(t>=BT0){const k=t-BT0,hit=k<70?k/70:Math.exp(-(k-70)/280),fade=1-cl(k/2200);
+    if(!lite){halo(190*s*(.55+.45*out(cl(k/500))),hit*.95,[255,255,255]);
+      const L=(60+150*out(cl(k/400)))*s,al=Math.max(hit,.35*fade*fade);for(const[a,b]of[[1,0],[0,1]]){const l=g.createLinearGradient(x-a*L,y-b*L,x+a*L,y+b*L);l.addColorStop(0,rgb(pale,0));l.addColorStop(.5,rgb([255,255,255],al));l.addColorStop(1,rgb(pale,0));g.strokeStyle=l;g.lineWidth=1.6;g.beginPath();g.moveTo(x-a*L,y-b*L);g.lineTo(x+a*L,y+b*L);g.stroke()}}
+    halo(70*s,(lite?.35:.6)*fade,pale);
+    for(const[d,R,f,lw]of[[0,165,.4,2.4],[160,112,1,1.6]]){const q=cl((k-d)/1700);if(q>0&&q<1){g.strokeStyle=rgb(d?pale:col,(1-q)**1.4*(lite?.95:.85));g.lineWidth=lw*(1-q*.6);g.beginPath();g.ellipse(x,y,R*s*out(q),R*s*out(q)*f,d?0:-.22,0,7);g.stroke()}}
+    for(let i=0;i<64;i++){const T=900+rn(i+50)*1200,q=k/T;if(q>=1)continue;const w=rn(i+90)*6.283,r=(30+rn(i+130)*140)*s*out(q);g.fillStyle=rgb(i%3?pale:col,(1-q)**1.3*(.5+.5*Math.abs(Math.sin(k*.012+i))));g.beginPath();g.arc(x+Math.cos(w)*r,y+Math.sin(w)*r*.8,(.8+rn(i+170)*1.5)*(1-q*.4),0,7);g.fill()}}
+  g.restore()}
 function front(){const T=Math.PI*2,y=-.035;C.ty=y+(S.d3?Math.round((C.yaw-y)/T)*T:0);C.tp=.06;C.tv=0;C.idle=true;if(!S.d3&&C.f<.05)C.go={x:0,y:0,z:1};else{C.zoom=1;C.mx=C.my=0;C.go=null}}
 function keep(x,y,z){const a=Math.max(0,1-.3*C.vw/C.uh/z),b=Math.max(0,1-.3*C.vh/C.uy/z);return{x:Math.max(-a,Math.min(a,x)),y:Math.max(-b,Math.min(b,y)),z}}
 function aim(p,z){z=Math.max(1,Math.min(7,z));const k=1/C.zoom-1/z;return keep(C.mx+(p[0]-C.bx)/C.uh*k,C.my+(C.by-p[1])/C.uy*k,z)}
@@ -1515,14 +1563,14 @@ document.addEventListener('visibilitychange',kick);
 function drawMap(){
   const el=$('#sky');if(!el)return;const on=new Map;let moved=0,gap=0,mid=null;
   const at=e=>{const b=el.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);on.set(e.pointerId,at(e));if(on.size===1)moved=0;gap=0;C.idle=false;C.go=null};
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);on.set(e.pointerId,at(e));if(on.size===1)moved=0;gap=0;C.idle=false;C.go=null;nbFree()};
   el.onpointermove=e=>{const a=on.get(e.pointerId);if(!a)return;const b=at(e);on.set(e.pointerId,b);
     if(on.size===2){const[p,q]=[...on.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(gap){if(S.d3)C.zoom=Math.max(.7,Math.min(7,C.zoom*d/gap));else{slide(m[0]-mid[0],m[1]-mid[1]);put(aim(m,C.zoom*d/gap))}}gap=d;mid=m;moved=99}
     else{moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(S.d3&&moved>5){C.ty+=(b[0]-a[0])*.009;C.tp=Math.max(-1,Math.min(1,C.tp+(b[1]-a[1])*.0025));C.tv=Math.max(-.9,Math.min(.9,C.tv+(b[1]-a[1])/C.uy/C.zoom))}else if(!S.d3&&moved>5)slide(b[0]-a[0],b[1]-a[1])}kick()};
   el.onpointerup=el.onpointercancel=e=>{const p=at(e);on.delete(e.pointerId);gap=0;if(!on.size)C.idle=true;if(e.type==='pointerup'&&moved<6){const n=C.hit.filter(v=>!v[3]||S.open).map(v=>[Math.hypot(Math.max(0,Math.abs(v[1]-p[0])-v[5]),Math.max(0,Math.abs(v[2]-p[1])-v[4])),v[0]]).sort((a,b)=>a[0]-b[0])[0];const o=n&&n[0]<18?n[1].n:null,k=C.tap,now=performance.now();C.tap=!S.d3&&!o?[now,...p]:null;if(C.tap&&k&&now-k[0]<350&&Math.hypot(k[1]-p[0],k[2]-p[1])<30){C.tap=null;C.go=aim(p,C.zoom*2);kick()}const ad=S.open?-1:C.ads.findIndex(v=>v&&Math.abs(v[0]-p[0])<v[2]&&Math.abs(v[1]-p[1])<v[3]);if(ad>=0&&!(n&&n[0]===0)){S.ad=ad;render()}else if(o!==S.open||S.ad!=null){S.open=o;S.ad=null;render()}}};
-  el.onwheel=e=>{e.preventDefault();const z=C.zoom*Math.exp(-e.deltaY*.001);if(S.d3)C.zoom=Math.max(.7,Math.min(7,z));else put(aim(at(e),z));kick()};
+  el.onwheel=e=>{e.preventDefault();nbFree();const z=C.zoom*Math.exp(-e.deltaY*.001);if(S.d3)C.zoom=Math.max(.7,Math.min(7,z));else put(aim(at(e),z));kick()};
   el.onkeydown=e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k&&S.d3){e.preventDefault();C.ty+=k[0];C.tp=Math.max(-1,Math.min(1,C.tp+k[1]*.3));C.tv=Math.max(-.9,Math.min(.9,C.tv+k[1]));kick()}else if(!S.d3&&(k||/^[-+=]$/.test(e.key))){e.preventDefault();if(k)slide(-Math.sign(k[0])*60,-Math.sign(k[1])*60);else put(aim([C.bx,C.by],C.zoom*(e.key==='-'?.8:1.25)));kick()}};
-  if(S.fresh)C.born=performance.now();sky(performance.now());kick();
+  for(const v of NB.values())if(v.at==null){v.at=performance.now();v.cam=!S.open}if(S.fresh)C.born=performance.now();sky(performance.now());kick();
 }
 const hits=q=>{const k=key(q);if(!k)return'';const l=W.filter(w=>found(w,k)).slice(0,6);return l.length?`<ul class="list">${l.map(w=>`<li><button data-open="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${tr('{n}명',{n:w.c.toLocaleString()})}</small></button></li>`).join('')}</ul>`:`<p class="mute">${tr('아직 없는 위스키예요. 등록에서 추가할 수 있어요.')}</p>`};
 function mini(el,pts){
@@ -1534,7 +1582,7 @@ function mini(el,pts){
     return `<g class="me" transform="translate(${x} ${y})">${p.all?'<circle r="12" fill="none" stroke="#e8e8e8" stroke-width="1.500"/><circle r="3" fill="#e8e8e8"/>':`<circle r="20" fill="url(#dg)"/><circle r="6" fill="#4da3ff"/><circle r="2.200" fill="#fff"/>`}${p.t?`<text x="${a}" y="${b}" text-anchor="middle" font-size="12.500" font-weight="500" fill="#e8e8e8" stroke="#000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${esc(p.t)}</text>`:''}</g>`}).join('');
 }
 /* Google Material Symbols (Outlined, 400), Apache License 2.0 */
-const MI={"open_in_new":"M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z","auto_awesome":"m760-600-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110Zm0 560-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110ZM360-160 260-380 40-480l220-100 100-220 100 220 220 100-220 100-100 220Zm0-194 40-86 86-40-86-40-40-86-40 86-86 40 86 40 40 86Z","auto_awesome-fill":"m760-600-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110Zm0 560-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110ZM360-160 260-380 40-480l220-100 100-220 100 220 220 100-220 100-100 220Z","tune":"M440-120v-240h80v80h320v80H520v80h-80Zm-320-80v-80h240v80H120Zm160-160v-80H120v-80h160v-80h80v240h-80Zm160-80v-80h400v80H440Zm160-160v-240h80v80h160v80H680v80h-80Zm-480-80v-80h400v80H120Z","check":"M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z","settings":"m388-80-20-126q-19-7-40-19t-37-25l-118 54-93-164 108-79q-2-9-2.5-20.5T185-480q0-9 .5-20.5T188-521L80-600l93-164 118 54q16-13 37-25t40-18l20-127h184l20 126q19 7 40.5 18.5T669-710l118-54 93 164-108 77q2 10 2.5 21.5t.5 21.5q0 10-.5 21t-2.5 21l108 78-93 164-118-54q-16 13-36.5 25.5T592-206L572-80H388Zm48-60h88l14-112q33-8 62.5-25t53.5-41l106 46 40-72-94-69q4-17 6.5-33.5T715-480q0-17-2-33.5t-7-33.5l94-69-40-72-106 46q-23-26-52-43.5T538-708l-14-112h-88l-14 112q-34 7-63.5 24T306-642l-106-46-40 72 94 69q-4 17-6.5 33.5T245-480q0 17 2.5 33.5T254-413l-94 69 40 72 106-46q24 24 53.5 41t62.5 25l14 112Zm44-210q54 0 92-38t38-92q0-54-38-92t-92-38q-54 0-92 38t-38 92q0 54 38 92t92 38Zm0-130Z","public":"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM437-141v-82q-35 0-59-26t-24-61v-44L149-559q-5 20-7 39.5t-2 39.5q0 130 84.5 227T437-141Zm294-108q44-48 66.5-107.5T820-480q0-106-58-192.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h258q17 0 28 13t11 30v127h43q29 0 51 17t30 44Z","public-fill":"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM437-141v-82q-35 0-59-26t-24-61v-44L149-559q-5 20-7 39.5t-2 39.5q0 130 84.5 227T437-141Zm294-108q44-48 66.5-107.5T820-480q0-106-58-192.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h258q17 0 28 13t11 30v127h43q29 0 51 17t30 44Z","liquor":"M120-80v-60h78v-141q-35-10-56.5-38.5T120-386v-334h216v334q0 35-21.5 65T258-281v141h78v60H120Zm60-419h96v-161h-96v161Zm48 161q19 0 33.5-14.5T276-386v-53h-96v53q0 19 14.5 33.5T228-338ZM520-80q-24 0-42-18t-18-42v-408q0-20 11-32t31-21l38-17q24-11 35-27t11-39v-161q0-16 9.5-25.5T621-880h94q16 0 25.5 9.5T750-845v161q0 23 13.5 39t37.5 27l38 17q19 8 30 20.5t11 32.5v408q0 24-18 42t-42 18H520Zm126-696h44v-44h-44v44ZM520-465h300v-83l-42-16q-40-15-64-49t-24-75v-28h-44v28q0 41-22.5 72T563-568l-43 20v83Zm0 325h300v-103H520v103Zm0-163h300v-102H520v102ZM228-439Zm292 136v-102 102Z","edit_note":"M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z","keyboard_arrow_up":"M480-554 283-357l-43-43 240-240 240 240-43 43-197-197Z","arrow_drop_up":"m280-400 200-201 200 201H280Z","arrow_drop_down":"M480-360 280-559h400L480-360Z","add_location":"M450-410h60v-120h120v-60H510v-120h-60v120H330v60h120v120Zm30 251q133-121 196.5-219.5T740-552q0-117.79-75.5-192.9Q589-820 480-820t-184.5 75.1Q220-669.79 220-552q0 75 65 173.5T480-159Zm0 79Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z","chevron_left":"M561-240 320-481l241-241 43 43-198 198 198 198-43 43Z","chevron_right":"M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z","keyboard_arrow_down":"M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z","search":"M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z","close":"m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z","add":"M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z","person":"M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z","person-fill":"M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Z","chat_bubble":"M80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z","arrow_upward":"M450-160v-526L202-438l-42-42 320-320 320 320-42 42-248-248v526h-60Z","pause-fill":"M555-200v-560h175v560H555Zm-325 0v-560h175v560H230Z","play_arrow-fill":"M320-203v-560l440 280-440 280Z","help":"M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"};
+const MI={"open_in_new":"M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z","auto_awesome":"m760-600-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110Zm0 560-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110ZM360-160 260-380 40-480l220-100 100-220 100 220 220 100-220 100-100 220Zm0-194 40-86 86-40-86-40-40-86-40 86-86 40 86 40 40 86Z","auto_awesome-fill":"m760-600-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110Zm0 560-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110ZM360-160 260-380 40-480l220-100 100-220 100 220 220 100-220 100-100 220Z","tune":"M440-120v-240h80v80h320v80H520v80h-80Zm-320-80v-80h240v80H120Zm160-160v-80H120v-80h160v-80h80v240h-80Zm160-80v-80h400v80H440Zm160-160v-240h80v80h160v80H680v80h-80Zm-480-80v-80h400v80H120Z","check":"M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z","settings":"m388-80-20-126q-19-7-40-19t-37-25l-118 54-93-164 108-79q-2-9-2.5-20.5T185-480q0-9 .5-20.5T188-521L80-600l93-164 118 54q16-13 37-25t40-18l20-127h184l20 126q19 7 40.5 18.5T669-710l118-54 93 164-108 77q2 10 2.5 21.5t.5 21.5q0 10-.5 21t-2.5 21l108 78-93 164-118-54q-16 13-36.5 25.5T592-206L572-80H388Zm48-60h88l14-112q33-8 62.5-25t53.5-41l106 46 40-72-94-69q4-17 6.5-33.5T715-480q0-17-2-33.5t-7-33.5l94-69-40-72-106 46q-23-26-52-43.5T538-708l-14-112h-88l-14 112q-34 7-63.5 24T306-642l-106-46-40 72 94 69q-4 17-6.5 33.5T245-480q0 17 2.5 33.5T254-413l-94 69 40 72 106-46q24 24 53.5 41t62.5 25l14 112Zm44-210q54 0 92-38t38-92q0-54-38-92t-92-38q-54 0-92 38t-38 92q0 54 38 92t92 38Zm0-130Z","public":"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM437-141v-82q-35 0-59-26t-24-61v-44L149-559q-5 20-7 39.5t-2 39.5q0 130 84.5 227T437-141Zm294-108q44-48 66.5-107.5T820-480q0-106-58-192.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h258q17 0 28 13t11 30v127h43q29 0 51 17t30 44Z","public-fill":"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM437-141v-82q-35 0-59-26t-24-61v-44L149-559q-5 20-7 39.5t-2 39.5q0 130 84.5 227T437-141Zm294-108q44-48 66.5-107.5T820-480q0-106-58-192.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h258q17 0 28 13t11 30v127h43q29 0 51 17t30 44Z","liquor":"M120-80v-60h78v-141q-35-10-56.5-38.5T120-386v-334h216v334q0 35-21.5 65T258-281v141h78v60H120Zm60-419h96v-161h-96v161Zm48 161q19 0 33.5-14.5T276-386v-53h-96v53q0 19 14.5 33.5T228-338ZM520-80q-24 0-42-18t-18-42v-408q0-20 11-32t31-21l38-17q24-11 35-27t11-39v-161q0-16 9.5-25.5T621-880h94q16 0 25.5 9.5T750-845v161q0 23 13.5 39t37.5 27l38 17q19 8 30 20.5t11 32.5v408q0 24-18 42t-42 18H520Zm126-696h44v-44h-44v44ZM520-465h300v-83l-42-16q-40-15-64-49t-24-75v-28h-44v28q0 41-22.5 72T563-568l-43 20v83Zm0 325h300v-103H520v103Zm0-163h300v-102H520v102ZM228-439Zm292 136v-102 102Z","edit_note":"M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z","keyboard_arrow_up":"M480-554 283-357l-43-43 240-240 240 240-43 43-197-197Z","arrow_drop_up":"m280-400 200-201 200 201H280Z","arrow_drop_down":"M480-360 280-559h400L480-360Z","kid_star":"M306.84-700.82 424-853q11-14 25.59-21 14.58-7 30.5-7 15.91 0 30.41 7t25.5 21l117.16 152.18L831-641q23 8 36 27.11t13 42.22q0 10.67-3.03 21.3-3.04 10.63-9.97 20.37L753-367l4 173q0 31-21 52.5T685.82-120q-1.82 0-18.82-3l-187-52-186.78 51.92Q288-121 282.49-120.5q-5.51.5-10.1.5-29.39 0-49.89-21.69Q202-163.37 203-195l4-173.25L93-531q-6.93-9.83-9.97-20.55Q80-562.28 80-573q0-23 12.92-41.61Q105.84-633.21 129-641l177.84-59.82ZM343-649l-209 70 134 194-5 207 217-60 217 61-5-208 134-192-209-72-137-178-137 178Zm137 147Z","chevron_left":"M561-240 320-481l241-241 43 43-198 198 198 198-43 43Z","chevron_right":"M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z","keyboard_arrow_down":"M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z","search":"M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z","close":"m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z","add":"M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z","person":"M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z","person-fill":"M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Z","chat_bubble":"M80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z","arrow_upward":"M450-160v-526L202-438l-42-42 320-320 320 320-42 42-248-248v526h-60Z","pause-fill":"M555-200v-560h175v560H555Zm-325 0v-560h175v560H230Z","play_arrow-fill":"M320-203v-560l440 280-440 280Z","help":"M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"};
 const ico=(n,c='')=>`<svg class="mi ${c}" viewBox="0 -960 960 960" aria-hidden="true"><path d="${MI[n]}"/></svg>`;
 const mag=ico('search'),xx=ico('close');
 const lang=()=>`<span class="lg"><button id="lang" aria-haspopup="true" aria-expanded="${!!S.lm}" aria-label="${tr('언어')}: ${LANGS[LG][1]}">${LANGS[LG][0]}</button>${S.lm?`<span class="lm">${Object.entries(LANGS).map(([k,[c,t]])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===LG}"><span>${t}</span><small>${c}</small></button>`).join('')}</span>`:''}</span>`;
@@ -1565,20 +1613,27 @@ const rkrow=v=>`<b>${v.i}</b><span>${esc(wn(v.n))}</span>${mvt(v.d)}`;
 const hots=()=>{const l=rank();if(!l.length)return'<span></span>';return S.top?`<section class="top10" aria-label="${tr('지금 인기 있는 위스키')}"><header><span>${tr('지금 인기 있는 위스키')}<small>${tr('최근 7일 기록 순')}</small></span><button class="x" id="rk" aria-expanded="true" aria-label="${tr('순위 접기')}">${ico('keyboard_arrow_up')}</button></header><ol>${l.map(v=>`<li><button data-open="${esc(v.n)}">${rkrow(v)}</button></li>`).join('')}</ol></section>`
   :`<button class="hot" id="rk" aria-expanded="false"><small>${tr('지금 인기 있는 위스키')}</small><span class="roll"><span class="rl">${rkrow(l[S.ni%l.length])}</span></span>${ico('keyboard_arrow_down','ud')}</button>`};
 setInterval(()=>{const h=$('.hot');if(!h||calm||h.matches(':hover,:focus-visible'))return;const l=rank(),o=h.querySelector('.rl:not(.out)');S.ni=(S.ni+1)%l.length;h.querySelectorAll('.out').forEach(e=>e.remove());o.classList.remove('in');o.classList.add('out');o.insertAdjacentHTML('afterend',`<span class="rl in">${rkrow(l[S.ni])}</span>`)},3000);
-let mid=0;const chatOn=()=>!S.top&&(S.chat??innerWidth>=900),adm=m=>m.ad?' class="adm"':'',who=m=>m.q?tr('탈퇴한 사용자'):typeof m[0]==='string'?esc(m[0]):m[2]||tr('온더락{n}',{n:m[0]||NO}),sysm=m=>`<b>${esc(wn(m[1]))}</b> ${tr(m[2]?'첫 기록이 추가되었습니다.':'새로운 기록이 추가되었습니다.')}`,line=m=>m[0]==='sys'?`<li class="sys"><button data-open="${esc(m[1])}">${ico('add_location')}<span>${sysm(m)}</span></button></li>`:m[3]>2?`<li class="off">${tr('신고가 많아 숨긴 글이에요.')}</li>`:m[0]?`<li><button class="ln" data-rm="${m.i??=++mid}" aria-expanded="${S.rm===m.i}"><b${adm(m)}>${who(m)}</b>${esc(m[1])}</button>${S.rm!==m.i?'':m.r?`<span class="off">${tr('신고한 글이에요.')}</span>`:`<button class="rep" data-rep="${m.i}">${tr('신고하기')}</button>`}</li>`:`<li class="mine"><b${adm(m)}>${who(m)}</b>${esc(m[1])}</li>`,last=()=>{const m=CH[CH.length-1];return !m?tr('첫 이야기를 남겨보세요.'):m[0]==='sys'?`<em>${sysm(m)}</em>`:m[3]>2?tr('신고가 많아 숨긴 글이에요.'):`<b${adm(m)}>${who(m)}</b>${esc(m[1])}`};
+let mid=0;const chatOn=()=>!S.top&&(S.chat??innerWidth>=900),adm=m=>m.ad?' class="adm"':'',who=m=>m.q?tr('탈퇴한 사용자'):typeof m[0]==='string'?esc(m[0]):m[2]||tr('온더락{n}',{n:m[0]||NO}),sysm=m=>`<b>${esc(wn(m[1]))}</b> ${tr(m[2]?'첫 기록이 추가되었습니다.':'새로운 위스키 기록 추가')}`,line=m=>m[0]==='sys'?`<li class="sys"><button data-open="${esc(m[1])}">${ico('kid_star')}<span>${sysm(m)}</span></button></li>`:m[3]>2?`<li class="off">${tr('신고가 많아 숨긴 글이에요.')}</li>`:m[0]?`<li><button class="ln" data-rm="${m.i??=++mid}" aria-expanded="${S.rm===m.i}"><b${adm(m)}>${who(m)}</b>${esc(m[1])}</button>${S.rm!==m.i?'':m.r?`<span class="off">${tr('신고한 글이에요.')}</span>`:`<button class="rep" data-rep="${m.i}">${tr('신고하기')}</button>`}</li>`:`<li class="mine"><b${adm(m)}>${who(m)}</b>${esc(m[1])}</li>`,last=()=>{const m=CH[CH.length-1];return !m?tr('첫 이야기를 남겨보세요.'):m[0]==='sys'?`<em>${sysm(m)}</em>`:m[3]>2?tr('신고가 많아 숨긴 글이에요.'):`<b${adm(m)}>${who(m)}</b>${esc(m[1])}`};
 const talk=ico('chat_bubble');
 const chat=()=>`<section class="chat" aria-label="${tr('채팅')}"><header><span>${tr('채팅')}</span><button class="x" id="chat" aria-expanded="true" aria-label="${tr('채팅 접기')}">${ico('keyboard_arrow_down')}</button></header><ul id="clog" role="log" tabindex="0" aria-label="${tr('채팅')}">${CH.map(line).join('')||`<li class="off">${tr('첫 이야기를 남겨보세요.')}</li>`}</ul><form id="cf"><input id="cin" maxlength="100" autocomplete="off" enterkeyhint="send" aria-label="${tr('{n} 이름으로 이야기하기',{n:esc(meName())})}" placeholder="${tr('{n} 이름으로 이야기하기',{n:esc(meName())})}" value="${esc(S.cd||'')}"><button aria-label="${tr('보내기')}">${ico('arrow_upward')}</button></form></section>`;
 const say=m=>{CH.push(m);const l=$('#clog'),t=$('.tick span');if(l){if(CH.length===1)l.innerHTML='';const end=!m[0]||l.scrollHeight-l.scrollTop-l.clientHeight<40;l.insertAdjacentHTML('beforeend',line(m));if(end)l.scrollTop=l.scrollHeight}if(t)t.innerHTML=last()};
 document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=$('#cin'),t=i.value.trim();if(!t)return;if(busy)return;busy=true;rpc('say',{body:t,device:DEV}).then(r=>{busy=false;if(oops(r))return;S.cd='';const j=$('#cin');if(j&&j.value.trim()===t)j.value='';j?.focus();pulse()})});
-const seen=()=>{S.tip=false;try{localStorage.setItem('wp-guide','1')}catch{}};
-const guide=()=>`<section class="tip" id="tipbox" role="dialog" tabindex="-1" aria-labelledby="tiph"><div class="row"><h2 id="tiph">${tr('함께 만드는 위스키 세계관')}</h2><button class="x" id="tipx" aria-label="${tr('닫기')}">${xx}</button></div>
-  <div class="tb"><p>${tr('위스키를 마시고 느낀 맛과 경험을 남겨주세요. 여러 사람의 위스키 기록이 모여 하나의 지도가 돼요.')}</p>
-  <h3>${tr('이렇게 기록해요')}</h3><ol>${[['liquor','마신 위스키 고르기','목록에 없으면 직접 추가할 수 있어요.'],['edit_note','느낀 그대로 고르기','향, 맛, 무게감, 피니시(여운)를 눌러주세요.'],['public','지도에서 확인하기','내 맛과 모두의 평균을 비교해보세요.']].map(([i,t,d],n)=>`<li><i>${ico(i)}</i><div><b>${n+1}. ${tr(t)}</b><span>${tr(d)}</span></div></li>`).join('')}</ol>
-  <h3>${tr('지도는 이렇게 봐요')}</h3><div class="gm">${[['스모키','연기 향'],['섬세','꽃, 과일 향'],['라이트','가벼운 맛'],['리치','묵직한 맛']].map(([a,b])=>`<p><b>${tr(a)}</b>${tr(b)}</p>`).join('')}${['b1','b2','b3'].map(c=>`<svg class="${c}" viewBox="0 0 12 32" aria-hidden="true"><path d="M4 0h4v9q4 2 4 6v15q0 2-2 2H2q-2 0-2-2V15q0-4 4-6Z" fill="currentColor"/></svg>`).join('')}</div>
-  <ul>${['병이 클수록 기록이 많은 위스키예요.','가까이 있는 병끼리는 맛이 비슷해요.'].map(t=>`<li>${tr(t)}</li>`).join('')}</ul><p class="lnk"><button data-doc="t">${tr('이용약관')}</button><button data-doc="p">${tr('개인정보 처리방침')}</button></p></div></section>`;
+const seen=()=>{S.tip=S.hint=false;try{localStorage.setItem('wp-guide','1')}catch{}};
+const GSTAR=[[24,30],[58,104],[92,22],[112,120],[150,16],[176,128],[205,36],[232,112],[262,24],[296,58],[300,128],[36,66],[128,52],[270,92]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?.9:1.5}" fill="${['#ffd35a','#ff8a65','#9be15d','#ff6fc8','#7fe3ee'][i%5]}" opacity=".7"/>`).join('');
+const gst=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="${c}" opacity=".16"/><path transform="translate(${x-r*.75} ${y-r*2}) scale(${r/8})" d="M4 0h4v9q4 2 4 6v15q0 2-2 2H2q-2 0-2-2V15q0-4 4-6Z" fill="${c}"/>`;
+const gtx=(x,y,t,c,a='middle')=>`<text x="${x}" y="${y}" style="text-anchor:${a};fill:${c||'#aeb6c2'}">${tr(t)}</text>`;
+const GPIC=[()=>`<path d="M160 20V130M44 75H276" stroke="#39414e"/>${gtx(160,14,'스모키')}${gtx(160,144,'섬세')}${gtx(8,79,'라이트','','start')}${gtx(312,79,'리치','','end')}<path class="gdash" d="M206 56L176 34M206 56L246 40M206 56L236 92" stroke="#4da3ff" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>${gst(176,34,6,'#ffd35a')}${gst(246,40,6,'#ff8a65')}${gst(236,92,6,'#ffd35a')}${gst(206,56,9,'#fff')}${gtx(184,66,'궁금한 위스키','#fff','end')}${gtx(236,117,'맛이 가까운 위스키','#7fbcff')}`,
+()=>[['누르기 전','#1b1f27','#39414e','#c9ced6',0],['한 번 · 느껴짐','#0b1f3a','#4da3ff','#b5dbff',1],['두 번 · 강하게','#4da3ff','#4da3ff','#03101f',2]].map(([t,f,b,c,n],i)=>{const x=58+i*102;return `<rect x="${x-39}" y="50" width="78" height="36" rx="10" fill="${f}" stroke="${b}"/><text class="gk" x="${x-6}" y="72" style="text-anchor:middle;fill:${c}">${tr('피트')}</text>${[0,1].map(k=>`<circle cx="${x+20+k*8}" cy="68" r="2.500" fill="${n===2?'#03101f':k<n?'#4da3ff':'#555'}"/>`).join('')}${gtx(x,108,t,n?'#fff':'')}${i?`<path d="M${x-55} 63l5 5-5 5" fill="none" stroke="#aeb6c2" stroke-width="1.500"/>`:''}`}).join('')];
+const GTAB=[['취향 찾기','내 위스키 취향은 우주 어디쯤일까요?','궁금한 위스키가 어떤 맛으로 분류되는지 한눈에 보여주는 위스키 지도예요.',
+ [['search','궁금한 위스키를 찾아보세요','스모키한지 섬세한지, 가벼운지 묵직한지 보여요.'],['public','전 세계 애호가의 기록으로 정해져요','테이스팅 기록을 모아 평균 낸 자리예요.'],['auto_awesome','지도는 지금도 바뀌고 있어요','기록이 쌓일 때마다 자리가 움직이고 병도 커져요.']]],
+['위스키 기록하기','마신 위스키, 이렇게 기록해요','아래 메뉴에서 기록을 누르면 시작돼요. 로그인이 필요해요.',
+ [[1,'마신 위스키 고르기','목록에 없으면 직접 추가할 수 있어요.'],[2,'향과 맛 누르기','얼마나 묵직했는지도 함께 골라요.'],[3,'피니시 고르기','마신 뒤 남은 느낌이에요. 한줄평은 선택이에요.'],[4,'위스키맵에 등록하기','내 느낌과 모두의 평균을 바로 비교해줘요.']]]];
+const guide=()=>{const g=S.gt||0,[,h,p,l]=GTAB[g];return `<section class="tip" id="tipbox" role="dialog" tabindex="-1" aria-labelledby="tiph"><div class="row"><div class="gt" role="tablist" aria-label="${tr('이용방법')}">${GTAB.map(([t],i)=>`<button role="tab" id="gt${i}" data-gt="${i}" aria-selected="${i===g}" aria-controls="gtp">${tr(t)}</button>`).join('')}</div><button class="x" id="tipx" aria-label="${tr('닫기')}">${xx}</button></div>
+  <div class="tb" id="gtp" role="tabpanel" aria-labelledby="gt${g}"><h2 id="tiph">${tr(h)}</h2><p>${tr(p)}</p><svg class="gpic" viewBox="0 0 320 150" aria-hidden="true">${GSTAR}${GPIC[g]()}</svg>
+  <ol>${l.map(([i,t,d])=>`<li><i>${i>0?i:ico(i)}</i><div><b>${tr(t)}</b><span>${tr(d)}</span></div></li>`).join('')}</ol></div></section>`};
 const GG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
 KK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.66l-.95 3.5c-.08.31.27.56.54.38l4.18-2.77c.51.05 1.04.08 1.57.08 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>';
-const auth=()=>`<p class="lgo" id="authh"><img src="login-logo.webp" width="960" height="556" alt="WHISKY PLANET"></p>${(n=>n?`<p class="cnt"><span class="num">${n.toLocaleString('en')}</span><span>${tr('위스키 기록이 모였어요')}</span></p>`:'')(W.reduce((a,w)=>a+(w.sd?0:w.c),0))}<p class="why ${S.auth==='log'?'ask':''}">${S.auth==='log'?`<b>${tr('기록하려면 로그인해주세요.')}</b><br>`:''}${tr('로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.')}${S.auth==='save'?'<br>'+tr('입력한 내용은 그대로 남아 있어요.'):''}</p><div class="oa"><button data-oa="Google">${GG}${tr('Google로 계속하기')}</button>${window.WP?.kakao?`<button data-oa="카카오">${KK}${tr('카카오로 계속하기')}</button>`:''}</div>`;
+const auth=()=>`<p class="lgo" id="authh"><img src="login-logo.webp" width="960" height="556" alt="WHISKY PLANET"></p>${(n=>n?`<p class="cnt"><span class="num">${n.toLocaleString('en')}</span><span>${tr('위스키 기록이 모였어요')}</span></p>`:'')(W.reduce((a,w)=>a+(w.sd?0:w.c),0))}<p class="why ${S.auth==='log'?'ask':''}">${S.auth==='log'?`<b>${tr('기록하려면 로그인해주세요.')}</b><br>`:''}${tr('로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.')}${S.auth==='save'?'<br>'+tr('입력한 내용은 그대로 남아 있어요.'):''}</p><div class="oa"><button data-oa="Google">${GG}${tr('Google로 계속하기')}</button>${window.WP?.kakao?`<button data-oa="카카오">${KK}${tr('카카오로 계속하기')}</button>`:''}</div><p class="lnk"><button data-doc="t">${tr('이용약관')}</button><button data-doc="p">${tr('개인정보 처리방침')}</button></p>`;
 const cancel=()=>`<button data-no="1">${tr('취소')}</button>`;
 const agree=()=>{const k=S.ok,ck=(n,t,on)=>`<button role="checkbox" data-ck="${n}" aria-checked="${!!on}"><i>${ico('check')}</i><span>${tr(t)}${n==='a'?'':` <small>${tr('필수')}</small>`}</span></button>`;return `<h2 id="authh">${tr('처음 오셨네요. 반가워요!')}</h2><p class="why">${tr('시작하기 전에 약관을 확인하고 동의해주세요.')}</p><div class="cks"><div class="ckr">${ck('a','모두 동의',k.t&&k.p)}</div>${[['t','이용약관'],['p','개인정보 처리방침']].map(([n,t])=>`<div class="ckr">${ck(n,t,k[n])}<button class="vw" data-doc="${n}" aria-label="${tr(t)} ${tr('보기')}">${tr('보기')}</button></div>`).join('')}</div><button class="go" id="join" ${k.t&&k.p?'':'disabled'}>${tr('동의하고 시작하기')}</button>`};
 const DOC={t:['이용약관',['기록은 언제든 고치거나 지울 수 있어요. 지우면 되돌릴 수 없어요.','지도의 위치는 여러 사람이 느낀 맛의 평균이에요. 품질을 평가한 것이 아니에요.','욕설, 전화번호, 링크, 광고는 올릴 수 없어요.','서로 다른 3명이 신고한 글은 자동으로 숨겨져요.','설정에서 언제든 탈퇴할 수 있어요.']],p:['개인정보 처리방침',['로그인한 계정의 이메일, 이름, 프로필 사진 주소와 별명, 남긴 기록을 보관해요.','이메일과 이름은 다른 사람에게 보이지 않아요. 전화번호는 받지 않아요.','채팅은 7일, 신고된 글은 30일 동안 보관해요.','탈퇴하면 로그인 정보와 별명을 바로 지워요.']],q:['문의하기',[]]};
@@ -1586,7 +1641,7 @@ const doc=()=>{const[t,l]=DOC[S.doc];return `<h2 id="authh">${tr(t)}</h2>${l.len
 const delw=()=>`<h2 id="authh">${tr('이 기록을 지울까요?')}</h2><p class="why"><b>${esc(wn(S.w))}</b><br>${tr('한줄평도 함께 지워지고, 되돌릴 수 없어요.')}</p><div class="fb">${cancel()}<button class="go" id="delok">${tr('지우기')}</button></div>`;
 const bye=()=>{const n=Object.keys(my).length;return S.bs?`<h2 id="authh">${tr('정말 탈퇴할까요?')}</h2><p class="why">${n?tr(S.bk==='k'?'기록은 익명으로 지도에 남아요.':'기록을 모두 지워요.')+'<br>':''}${tr('탈퇴하면 되돌릴 수 없어요.')}</p><div class="fb">${cancel()}<button class="go" id="byeok">${tr('탈퇴하기')}</button></div>`
   :`<h2 id="authh">${tr('회원 탈퇴')}</h2><p class="why">${tr('로그인 정보, 별명, 내 위스키맵은 바로 지워져요.')}${n?'<br>'+tr('남긴 기록 {n}개는 어떻게 할까요?',{n}):''}</p>${n?`<div class="byo">${[['k','지도에 익명으로 남기기','누구의 기록인지 알 수 없게 하고, 한줄평은 지워요. 나중에 고치거나 지울 수 없어요.'],['d','모두 지우기','평균 위치와 등록 인원에서도 빠져요.']].map(([k,t,x])=>`<button data-bk="${k}" aria-pressed="${S.bk===k}">${tr(t)}<small>${tr(x)}</small></button>`).join('')}</div>`:''}<div class="fb">${cancel()}<button class="go" id="byen" ${!n||S.bk?'':'disabled'}>${tr('다음')}</button></div>`};
-let tt=0;const toast=t=>{const e=$('#toast');e.textContent=tr(t);e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
+let tt=0;const toast=t=>{const e=$('#toast');e.textContent=tr(t);const up=innerWidth<900&&S.tab==='map'&&!S.sub?[...document.querySelectorAll('#view .foot,#view .chat,#view .sheet')].map(v=>v.getBoundingClientRect()).filter(r=>r.height).map(r=>r.top):[],ph=$('#phone').getBoundingClientRect();e.style.bottom=up.length?Math.min(ph.height-120,ph.bottom-Math.min(...up)+12)+'px':'';e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
 const nkerr=v=>{const t=v.trim();return !/^[\p{L}\p{N}]{2,12}$/u.test(t)?'2~12자, 글자와 숫자만 쓸 수 있어요.':/^(온더락|ontherocks|オンザロック)/i.test(t)?'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':''},NKE={form:'2~12자, 글자와 숫자만 쓸 수 있어요.',rocks:'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.',taken:'이미 다른 사람이 쓰는 별명이에요.',bad:'이 이름은 쓸 수 없어요.'};
 const rename=()=>`<h2 id="authh">${tr('별명 바꾸기')}</h2><p class="why">${tr('채팅에 이 이름으로 나와요.')}</p><form id="nf" novalidate><input id="nk" autocomplete="off" enterkeyhint="done" aria-label="${tr('새 별명')}" aria-describedby="nh" value="${esc(S.nk)}"><p id="nh" aria-live="polite">${tr('2~12자, 글자와 숫자만 쓸 수 있어요.')}</p><button class="go">${tr('저장하기')}</button></form>`;
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=$('#nk'),no=t=>{$('#nh').textContent=tr(t);$('#nh').className='bad';i.setAttribute('aria-invalid','true');i.focus()},er=nkerr(i.value);if(er){no(er);return}rpc('rename_me',{nick:i.value}).then(r=>{if(r?.err){NKE[r.err]?no(NKE[r.err]):oops(r);return}NICK=r.nick;for(const k of Object.keys(RV))delete RV[k];noauth()})});
@@ -1714,7 +1769,9 @@ const PL={"산토리 가쿠빈":["하이볼 하면 먼저 떠오르는 병","The
 "기원 독수리":["버번 통과 새 오크 통에서 온 바닐라와 캐러멜","Vanilla and caramel from bourbon and new oak","バーボン樽と新樽がくれるバニラとキャラメル"],
 "기원 유니콘":["장작 연기가 피어오르는 한국의 피트 위스키","Korean peat with a curl of wood smoke","薪の煙が立ちのぼる韓国のピート"],
 "기원 시그니처":["53도의 묵직한 힘에 오크와 견과가 가득","Oak and nuts with the weight of 53% ABV","53度の力強さにオークとナッツがたっぷり"],
-"김창수 위스키 김포 2026":["김포에서 빚은 셰리와 스모키의 만남","Sherry meets smoke, made in Gimpo","金浦で生まれたシェリーとスモークの出会い"]};
+"김창수 위스키 김포 2026":["김포에서 빚은 셰리와 스모키의 만남","Sherry meets smoke, made in Gimpo","金浦で生まれたシェリーとスモークの出会い"],
+"요이치10":["배와 바다 내음 뒤로 번지는 피트와 다크 초콜릿","Pear and sea air, then peat and dark chocolate","洋梨と潮の香り、あとからピートとダークチョコ"],
+"요이치 그란데":["피트와 새 오크를 더 진하게 담은 면세점 한정 요이치","A travel retail Yoichi with more peat and new oak","ピートと新樽をより濃く、免税店限定の余市"]};
 const ago=t=>{const d=new Date(t),m=v=>new Date(v.getFullYear(),v.getMonth(),v.getDate()),k=Math.round((m(new Date)-m(d))/864e5);return k<3?tr(['오늘','어제','이틀 전'][Math.max(0,k)]):[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};
 const revs=n=>[...(RV[n]||[]),...(PL[n]?[[tr('위스키 플래닛'),PL[n][LG==='en'?1:LG==='ja'?2:0],'',0,1]]:[])],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">${esc(v[1])}</p><p class="by">${v[4]?`<span class="adm">${esc(v[0])}</span>`:esc(v[0])}${full&&v[3]?` <em>${tr('내 한줄평')}</em>`:''}${v[2]?` · ${ago(v[2])}`:''}</p>`;
 const al=w=>w.abv?w.abv+'%':tr(w.abv===0?'병마다 달라요':'확인 중'),facts=w=>[['종류',tr(kd(w)||'확인 중')],['산지',tr(w.u?'확인 중':ORG[w.n]||CTY[gp(w)]||REG[gp(w)][0])],['도수',al(w)]];
@@ -1756,7 +1813,7 @@ const V={
   ml=tr(calm?'움직이기':'멈추기'),
   mv=`<button id="move" aria-label="${ml}" title="${ml}">${ico(calm?'play_arrow-fill':'pause-fill')}</button>`,
   mrow=`<div class="mrow">${hots()}${dim}</div>`;
-  return `${full?'<div class="hud">':''}<header class="bar"><span class="logo"><button id="home" aria-label="WHISKY PLANET · ${tr('지도 처음 각도로')}">WHISKY PLANE<svg class="lt" viewBox="0 0 84 72" aria-hidden="true"><path d="M0 0H84V15.5H50.5V72H33.500V15.5H0Z"/></svg></button><small><span class="slo">${tr('당신만의 위스키 세계를 발견하세요.')}</span></small></span><span class="acts">${full?`<button class="ic" id="find" aria-label="${tr('위스키 찾기')}" aria-expanded="${!!S.find}">${mag}</button>`:''}<button class="ic" id="tip" aria-label="${tr('이용방법')}" title="${tr('이용방법')}" aria-expanded="${!!S.tip}">${ico('help')}</button>${lang()}</span></header>
+  return `${full?'<div class="hud">':''}<header class="bar"><span class="logo"><button id="home" aria-label="WHISKY PLANET · ${tr('지도 처음 각도로')}">WHISKY PLANE<svg class="lt" viewBox="0 0 84 72" aria-hidden="true"><path d="M0 0H84V15.5H50.5V72H33.500V15.5H0Z"/></svg></button><small><span class="slo">${tr('당신만의 위스키 세계를 발견하세요.')}</span></small></span><span class="acts">${full?`<button class="ic" id="find" aria-label="${tr('위스키 찾기')}" aria-expanded="${!!S.find}">${mag}</button>`:''}<span class="hw"><button class="ic" id="tip" aria-label="${tr('이용방법')}" title="${tr('이용방법')}" aria-expanded="${!!S.tip}">${ico('help')}</button>${S.hint&&!S.tip&&!o&&S.ad==null&&!S.find&&!S.lm?`<button id="hint">${tr('처음이신가요? 이용방법을 확인해보세요.')}</button>`:''}</span>${lang()}</span></header>
   ${!full||S.find?`<div class="find">${mag}<input id="mq" type="search" aria-label="${tr('위스키 찾기')}" placeholder="${tr('궁금한 위스키를 검색해보세요')}" autocomplete="off"><div id="hits"></div></div>`:''}
   ${regs}${full?mrow+'</div>':''}
   <div class="sky"><canvas id="sky" tabindex="0" role="img" aria-label="${tr(full?'위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.',{n:W.length})}"></canvas>${full?'':mrow+cap}</div>${full?(o||S.ad!=null?'':`<div class="foot"${chatOn()&&innerWidth<900?' inert':''}>${chatOn()&&innerWidth>=900?'':`<button class="tick" ${chatOn()?'':'id="chat" '}aria-expanded="false" aria-label="${tr('채팅')}">${talk}<span>${last()}</span></button>`}${mv}</div>`):''}${full&&chatOn()&&!(innerWidth<900&&(o||S.ad!=null))?chat():''}
@@ -1829,7 +1886,7 @@ function render(){
 document.addEventListener('input',e=>{if(e.target.id==='cin')S.cd=e.target.value;if(e.target.id==='rv'){const v=e.target.value.replace(/\n/g,' ');if(v!==e.target.value)e.target.value=v;S.rv=v;const h=$('#rvh');h.lastChild.textContent=v.length+'/60';if(S.re){S.re=false;h.className='';h.firstChild.textContent=tr('위스키 상세에 별명과 함께 보여요.')}}if(e.target.id==='nn'){S.nn=e.target.value;$('#like').innerHTML=like(S.nn);$('#nnext').disabled=!ready()}if(e.target.id==='q'){S.q=e.target.value;S.ar=null;nof();pads();$('#rows').innerHTML=rows(S.q)}if(e.target.id==='mq')$('#hits').innerHTML=hits(e.target.value)});
 const noauth=()=>{if(S.auth==='agree'&&S.joining){S.joining=false;rpc('leave_planet',{keep:false}).then(signout).then(()=>{S.auth=null;S.keep=true;render()});return}const a=S.auth,dc=a==='doc'&&`[data-doc="${S.doc}"]`;if(dc&&S.db){ask(S.db);$('#auth '+dc)?.focus({preventScroll:true});return}const f=dc||{log:S.want?.w?`#view [data-w="${CSS.escape(S.want.w)}"]`:'#view [data-new]',save:'#next',agree:S.sv?'#next':'.oa button',nick:'#nick',sort:'#sortb',filter:'#filtb',del:'#del',bye:'#bye'}[a];S.auth=null;S.keep=true;render();if(f)$(f)?.focus({preventScroll:true})},ask=v=>{$('#toast').classList.remove('on');S.auth=v;S.keep=true;render();$('#auth .box').focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.auth){noauth();return}if(e.key==='Escape'&&S.lm){S.lm=false;render();$('#lang')?.focus()}else if(e.key==='Escape'&&S.tip&&$('#tipbox')){seen();render();$('#tip')?.focus()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.auth&&(e.target.id==='auth'||b?.id==='authx')){noauth();return}if(!b){const t=S.tip&&!e.target.closest('.tip');if(t)seen();if(S.lm&&!e.target.closest('.lg')){S.lm=false;render()}else if(t)render();return}const d=b.dataset;if(b.id==='nick'){S.nk=NICK;ask('nick');$('#nk').select();return}if(b.closest('#nf'))return;if(b.id==='next'&&S.part==='fin'&&badrv(S.rv)){S.re=true;S.keep=true;render();$('#rv').focus();return}if(b.id==='next'&&S.part==='fin'&&!S.me){ask('save');return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.auth&&(e.target.id==='auth'||b?.id==='authx')){noauth();return}if(!b){const t=S.hint||S.tip&&!e.target.closest('.tip');if(t)seen();if(S.lm&&!e.target.closest('.lg')){S.lm=false;render()}else if(t)render();return}const d=b.dataset;if(d.gt){S.gt=+d.gt;render();$('#gt'+d.gt)?.focus({preventScroll:true});return}if(b.id==='nick'){S.nk=NICK;ask('nick');$('#nk').select();return}if(b.closest('#nf'))return;if(b.id==='next'&&S.part==='fin'&&badrv(S.rv)){S.re=true;S.keep=true;render();$('#rv').focus();return}if(b.id==='next'&&S.part==='fin'&&!S.me){ask('save');return}
   if(d.w&&S.tab==='add'&&!S.sub&&!(S.me&&my[d.w])){S.iw=d.w;S.sub='info';render();return}
   if(b.id==='iback'){S.sub=null;S.iw=null;render();return}
   if(d.w&&need({w:d.w})||d.new&&need({n:S.q.trim()}))return;
@@ -1853,10 +1910,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   if(d.rm){S.rm=S.rm===+d.rm?0:+d.rm;const y=$('#clog').scrollTop;render();$('#clog').scrollTop=y;const e=$(`[data-rm="${d.rm}"]`);e.focus({preventScroll:true});e.parentNode.scrollIntoView({block:'nearest'});return}
   if(d.rep){const m=CH.find(m=>m.i===+d.rep);rpc('report',{kind:'chat',target:m.i,device:DEV}).then(r=>{if(oops(r))return;m.r=1;S.rm=0;const l=$('#clog');if(l){const y=l.scrollTop;l.innerHTML=CH.map(line).join('');l.scrollTop=y;l.focus({preventScroll:true})}toast('신고했어요. 확인할게요.');pulse()});return}
   if(d.rr){const v=RV[S.open][d.rr];rpc('report',{kind:'review',target:v.id,device:DEV}).then(r=>{if(oops(r))return;v.r=1;if(b.isConnected)b.outerHTML=`<span class="rr" tabindex="-1">${tr('신고함')}</span>`;toast('신고했어요. 확인할게요.');$('#more')?.focus({preventScroll:true})});return}
-  if(b.id!=='lang')S.lm=false;const tip=S.tip;if(tip&&b.id!=='lang'&&!d.l)seen();
+  if(b.id!=='lang')S.lm=false;const tip=S.tip;if((tip||S.hint)&&b.id!=='lang'&&!d.l)seen();
   if(d.bn){carTo(+d.bn);return}
   if('ar' in d){S.ar=d.ar||null;pads();$('#rows').innerHTML=rows(S.q);b.scrollIntoView({inline:'center',block:'nearest'});return}
-  if(b.id==='tip'){S.tip=!tip;if(S.tip)S.find=false}
+  if(b.id==='tip'||b.id==='hint'){S.tip=!tip;if(S.tip)S.find=false}
   else if(b.id==='tipx');
   else if(b.id==='logout'){signout().then(()=>{S.sub=S.dw=null;render();$('.oa button')?.focus({preventScroll:true})});return}
   else if(b.id==='gear'||b.id==='aback')S.sub='set';
@@ -1884,14 +1941,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else if(b.id==='next'){save();return}
   else if(b.id==='redo'){S.dw=S.w;S.sub='note';S.part='aroma'}
   else if(b.id==='quit')S.sub=S.nw?'neww':S.iw===S.w?'info':null;
-  else if(b.id==='tomap'){S.more=null;S.fresh=S.open=S.w;S.tab='map';S.sub=null}
+  else if(b.id==='tomap'){const nb=NB.has(S.w)&&!still();S.more=null;S.fresh=S.open=nb?null:S.w;if(nb){S.reg=S.ad=null;S.top=S.find=S.tip=false}S.tab='map';S.sub=null}
   else if(b.id==='close'){S.more=null;S.open=null;S.ad=null}
   else if(b.id==='rk')S.top=!S.top;
   else if(b.id==='chat'){S.chat=!chatOn();S.top=false}
   else if(b.id==='move'){calm=!calm}
   else if(b.id==='find')S.find=!S.find;
   else return;
-  render();if(b.id==='gear')$('#sback')?.focus({preventScroll:true});if(b.id==='sback')$('#gear')?.focus({preventScroll:true});if(b.id==='acc')$('#aback')?.focus({preventScroll:true});if(b.id==='aback')$('#acc')?.focus({preventScroll:true});if(b.id==='home')$('#home')?.focus({preventScroll:true});if(b.id==='tip'||b.id==='tipx')$(S.tip?'#tipbox':'#tip')?.focus({preventScroll:true});if(b.id==='lang'||d.l)$('#lang')?.focus({preventScroll:true});if(b.id==='move')$('#move')?.focus({preventScroll:true});if(b.id==='rk')$('#rk')?.focus({preventScroll:true});if(b.id==='chat')(chatOn()&&innerWidth>=900?$('#cin'):$('#chat'))?.focus({preventScroll:true});if(b.id==='find')(S.find?$('#mq'):$('#find')).focus();if(d.new)$('#nn')?.focus({preventScroll:true});const t=d.g&&$(`[data-g="${d.g}"]`)||d.k&&$(`[data-k="${d.k}"]`)||d.b&&$(`[data-b="${d.b}"]`)||d.f&&$(`[data-f="${d.f}"]`)||d.ag&&$(`[data-ag="${d.ag}"]`)||(b.id==='more'||b.id==='peek')&&$('#more')||d.tab&&$(`#gnb [data-tab="${d.tab}"]`);t?.focus({preventScroll:true});if('r' in d)$(`[data-r="${d.r}"]`)?.scrollIntoView({inline:'center',block:'nearest'})});
+  render();if(b.id==='gear')$('#sback')?.focus({preventScroll:true});if(b.id==='sback')$('#gear')?.focus({preventScroll:true});if(b.id==='acc')$('#aback')?.focus({preventScroll:true});if(b.id==='aback')$('#acc')?.focus({preventScroll:true});if(b.id==='home')$('#home')?.focus({preventScroll:true});if(b.id==='tip'||b.id==='hint'||b.id==='tipx')$(S.tip?'#tipbox':'#tip')?.focus({preventScroll:true});if(b.id==='lang'||d.l)$('#lang')?.focus({preventScroll:true});if(b.id==='move')$('#move')?.focus({preventScroll:true});if(b.id==='rk')$('#rk')?.focus({preventScroll:true});if(b.id==='chat')(chatOn()&&innerWidth>=900?$('#cin'):$('#chat'))?.focus({preventScroll:true});if(b.id==='find')(S.find?$('#mq'):$('#find')).focus();if(d.new)$('#nn')?.focus({preventScroll:true});const t=d.g&&$(`[data-g="${d.g}"]`)||d.k&&$(`[data-k="${d.k}"]`)||d.b&&$(`[data-b="${d.b}"]`)||d.f&&$(`[data-f="${d.f}"]`)||d.ag&&$(`[data-ag="${d.ag}"]`)||(b.id==='more'||b.id==='peek')&&$('#more')||d.tab&&$(`#gnb [data-tab="${d.tab}"]`);t?.focus({preventScroll:true});if('r' in d)$(`[data-r="${d.r}"]`)?.scrollIntoView({inline:'center',block:'nearest'})});
 const DB=window.WP?.url?supabase.createClient(WP.url,WP.key,{auth:{flowType:'pkce'}}):null;
 const DEV=(()=>{try{let v=localStorage.getItem('wp-dev');if(!v){v=crypto.randomUUID();localStorage.setItem('wp-dev',v)}return v}catch{return crypto.randomUUID()}})();
 const rpc=async(f,a)=>{if(!DB)return{err:'net'};try{const{data,error}=await DB.rpc(f,a);if(error)throw error;return data}catch(e){console.warn(f,e?.message);return{err:'net'}}};
@@ -1899,9 +1956,9 @@ const ERR={net:'연결이 불안정해요. 잠시 뒤 다시 해주세요.',bad:
 const oops=r=>{if(!r?.err)return false;toast(ERR[r.err]||ERR.net);return true};
 const word1=k=>(WORDS[k]||TW[k]||[k])[0];
 let ready0=false,busy=false,cur=0,pulsing=false;
-async function board(){const d=await rpc('board');if(!d||d.err)return false;const ids=new Set(d.w.map(v=>v.n));
+async function board(){const d=await rpc('board');if(!d||d.err)return false;const ids=new Set(d.w.map(v=>v.n)),top=ready0?Math.max(0,...W.map(w=>w.id||0)):1/0,see=!!$('#sky')&&!S.auth&&!document.hidden&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
   for(let i=W.length;i--;)if(!ids.has(W[i].n))W.splice(i,1);
-  for(const v of d.w){let w=by(v.n);if(!w)W.push(w={n:v.n});if(v.en)NM[v.n]=[v.en,v.ja||v.en];Object.assign(w,{id:v.id,r:v.r,u:v.u,ty:v.ty??undefined,abv:v.abv??undefined,x:v.x,y:v.y,z:v.z,c:Math.max(1,v.c),sd:v.c<1,s:v.c>=20?v.s:0,f:v.f.map(([k,c])=>[word1(k),c]),ay:v.ay,aa:v.aa,rv:v.rv})}
+  for(const v of d.w){let w=by(v.n);if(!w){W.push(w={n:v.n});if(see&&v.id>top&&v.c>0&&NB.size<3&&(!S.reg||gp(v)===S.reg)){if(still())nbSay();else{NB.set(v.n,{at:performance.now()});kick()}}}if(v.en)NM[v.n]=[v.en,v.ja||v.en];Object.assign(w,{id:v.id,r:v.r,u:v.u,ty:v.ty??undefined,abv:v.abv??undefined,x:v.x,y:v.y,z:v.z,c:Math.max(1,v.c),sd:v.c<1,s:v.c>=20?v.s:0,f:v.f.map(([k,c])=>[word1(k),c]),ay:v.ay,aa:v.aa,rv:v.rv})}
   HOT=d.hot.map(([id,p])=>[W.find(w=>w.id===id)?.n,p]).filter(v=>v[0]);
   for(let i=CH.length;i--;)if(CH[i][0]==='sys'&&!by(CH[i][1]))CH.splice(i,1);
   if(S.open&&!by(S.open))S.open=null;if(S.iw&&!by(S.iw)){S.iw=null;if(S.sub==='info')S.sub=null}ready0=true;return true}
@@ -1925,7 +1982,7 @@ const save=once(async()=>{const nw=S.nw,w=by(S.w);if(!nw&&!w?.id){oops({err:'net
   if(r?.err==='bad'){S.re=true;S.keep=true;render();$('#rv')?.focus();return}
   if(r?.err==='login'){await signout();S.exp=true;ask('save');oops(r);return}
   if(oops(r))return;await board();await mine();const t=W.find(v=>v.id===r.id);if(!t){oops({err:'net'});return}
-  delete RV[t.n];S.w=t.n;S.mine=my[t.n]||keepNote();S.order=r.order;S.dw=S.nw=null;S.q='';S.sub='result';render();pulse()});
+  delete RV[t.n];S.w=t.n;S.mine=my[t.n]||keepNote();S.order=r.order;if(nw&&r.order===1)NB.set(t.n,{at:null,me:1});S.dw=S.nw=null;S.q='';S.sub='result';render();pulse()});
 const join=once(async()=>{const r=await rpc('join_planet');if(oops(r))return;await mine();S.auth=null;render();return true});
 const erase=once(async()=>{const n=S.w,r=await rpc('delete_note',{whisky:by(n).id});if(oops(r))return;await board();await mine();delete RV[n];Object.assign(S,{auth:null,sub:null,tab:'my',nw:null,dw:null});render();toast('기록을 지웠어요.');$('#gnb [data-tab=my]')?.focus({preventScroll:true})});
 const leave=once(async()=>{const r=await rpc('leave_planet',{keep:S.bk==='k'});if(oops(r))return;for(const m of CH)if(m[0]===0&&m[2])m.q=1;await signout();await board();Object.assign(S,{auth:null,sub:null,tab:'map',open:null,ad:null,top:false,dw:null});front();render();toast('탈퇴했어요. 그동안 고마웠어요.');$('#home')?.focus({preventScroll:true})});
