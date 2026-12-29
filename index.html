@@ -2025,7 +2025,7 @@ const need=v=>{if(S.me)return false;S.want={...v,pg:S.sub==='page'?S.pg:null,i:S
 let nav=false,going=false;
 const HS={feed:'tasting',add:'note',disc:'discover',my:'my'};
 const share=w=>pass('#whisky-'+w.id,tr('{n}, 마셔보셨나요?',{n:wn(w.n)}));
-const pass=async(h,text)=>{const url=location.origin+location.pathname+h;
+const pass=async(h,text)=>{hit('share');const url=location.origin+location.pathname+h;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:tr('위스키 플래닛'),text,url});return}catch(e){if(e.name==='AbortError')return}
   let ok=true;try{await navigator.clipboard.writeText(url)}catch{const t=document.createElement('textarea'),a=document.activeElement;t.value=url;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove();a?.focus({preventScroll:true})}
   toast(ok?'링크를 복사했어요.':'링크를 복사하지 못했어요. 주소창의 주소를 복사해주세요.')};
@@ -2065,6 +2065,7 @@ function render(){
   if($('#clog'))$('#clog').scrollTop=ct;if(typing){const i=$('#cin');i?.focus({preventScroll:true});i?.setSelectionRange(9999,9999)}
   const rg0=$('.regs');if(rg0){rg0.scrollLeft=rl;const c=rg0.querySelector('[aria-pressed=true]');if(c&&S.rc!==S.reg)rg0.scrollLeft=c.offsetLeft-(rg0.clientWidth-c.offsetWidth)/2;S.rc=S.reg}
   const au=$('#auth');au.hidden=!S.auth;au.className=/^(sort|filter)$/.test(S.auth)?'sheet':'';au.innerHTML=S.auth?`<section class="box" role="dialog" aria-modal="true" aria-labelledby="authh" tabindex="-1"><button class="x" id="authx" aria-label="${tr('닫기')}">${xx}</button>${({nick:rename,sort:sorts,filter:filts,cdel,pdel,doc,del:delw,bye,world}[S.auth]||auth)()}</section>`:'';$('#view').inert=$('#gnb').inert=!!S.auth;
+  if(/^(log|save)$/.test(S.auth)){hit('ask');if(S.want?.w||S.want&&'n'in S.want)hit('start')}if(k==='neww'||k==='note'&&!my[S.w])hit('start');
   if(k!=='page')pgOn=0;else if(ready0&&pgOn!==S.pg){pgOn=S.pg;if(PG?.n?.id!==S.pg)PG=null;loadPg()}
   if(ready0&&k==='feed'&&!fdOn){fdOn=true;loadFd()}if(ready0&&k==='my'&&S.me&&!lkOn){lkOn=true;loadLk(false)}if(k!=='alm')alOn=false;else if(ready0&&S.me&&!alOn){alOn=true;loadAl()}
   if(k==='map'){drawMap();if(S.open&&ready0&&!RV[S.open]){RV[S.open]=[];loadRv(S.open)}}
@@ -2098,7 +2099,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   if(d.cm){U3.d3=d.cm==='3';U3.sel=null;starbar();document.querySelectorAll('[data-cm]').forEach(v=>v.setAttribute('aria-pressed',v===b));U3.redo?.();return}
   if(b.id==='wsh'){WI=null;ask('world');poster();return}
   if(b.id==='wlink'){pass('#world-'+wpack(starsOf())+'.'+encodeURIComponent(NICK),tr('내 위스키 지도를 구경해보세요.'));return}
-  if(b.id==='wimg'){if(!WI)return;if(wsend())navigator.share({files:[wfile()]}).catch(e=>{if(e.name!=='AbortError')toast('이미지를 만들지 못했어요. 링크로 보내주세요.')});else{const a=document.createElement('a'),u=URL.createObjectURL(WI);a.href=u;a.download='whisky-planet.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast('이미지를 저장했어요.')}return}
+  if(b.id==='wimg'){if(!WI)return;hit('share');if(wsend())navigator.share({files:[wfile()]}).catch(e=>{if(e.name!=='AbortError')toast('이미지를 만들지 못했어요. 링크로 보내주세요.')});else{const a=document.createElement('a'),u=URL.createObjectURL(WI);a.href=u;a.download='whisky-planet.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast('이미지를 저장했어요.')}return}
   if(d.sh){share(W.find(w=>w.id===+d.sh));return}
   if(d.no){noauth();return}
   if(b.id==='del'){ask('del');return}
@@ -2160,12 +2161,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else return;
   render();if(b.id==='gear')$('#sback')?.focus({preventScroll:true});if(b.id==='bell')$('#albk')?.focus({preventScroll:true});if(b.id==='albk')$('#bell')?.focus({preventScroll:true});if(b.id==='sback')$('#gear')?.focus({preventScroll:true});if(b.id==='acc')$('#aback')?.focus({preventScroll:true});if(b.id==='aback')$('#acc')?.focus({preventScroll:true});if(b.id==='home')$('#home')?.focus({preventScroll:true});if(b.id==='tip'||b.id==='hint'||b.id==='tipx')$(S.tip?'#tipbox':'#tip')?.focus({preventScroll:true});if(b.id==='lang'||d.l)$('#lang')?.focus({preventScroll:true});if(b.id==='move')$('#move')?.focus({preventScroll:true});if(b.id==='rk')$('#rk')?.focus({preventScroll:true});if(b.id==='chat')(chatOn()&&innerWidth>=900?$('#cin'):$('#chat'))?.focus({preventScroll:true});if(b.id==='find')(S.find?$('#mq'):$('#find')).focus();if(d.new)$('#nn')?.focus({preventScroll:true});const t=d.g&&$(`[data-g="${d.g}"]`)||d.k&&$(`[data-k="${d.k}"]`)||d.b&&$(`[data-b="${d.b}"]`)||d.f&&$(`[data-f="${d.f}"]`)||(b.id==='more'||b.id==='peek')&&$('#more')||d.tab&&$(`#gnb [data-tab="${d.tab}"]`);t?.focus({preventScroll:true});if('r' in d)$(`[data-r="${d.r}"]`)?.scrollIntoView({inline:'center',block:'nearest'})});
 const DB=window.WP?.url?supabase.createClient(WP.url,WP.key,{auth:{flowType:'pkce'}}):null;
+const HT=(()=>{const v={d:'',e:[]};try{const o=JSON.parse(localStorage.getItem('wp-day'));if(o&&typeof o==='object')Object.assign(v,o);else if(!localStorage.getItem('wp-dev'))v.nw=1}catch{}if(!Array.isArray(v.e))v.e=[];return v})();
 const DEV=(()=>{try{let v=localStorage.getItem('wp-dev');if(!v){v=crypto.randomUUID();localStorage.setItem('wp-dev',v)}return v}catch{return crypto.randomUUID()}})();
 const rpc=async(f,a)=>{if(!DB)return{err:'net'};try{const{data,error}=await DB.rpc(f,a);if(error)throw error;return data}catch(e){console.warn(f,e?.message);return{err:'net'}}};
 const ERR={net:'연결이 불안정해요. 잠시 뒤 다시 해주세요.',bad:'욕설, 전화번호, 링크가 든 글은 올릴 수 없어요.',badname:'쓸 수 없는 말이 들어 있어요. 다른 이름을 적어주세요.',same:'이미 있는 위스키예요. 목록에서 찾아주세요.',limit:'새 위스키는 하루에 5종까지 추가할 수 있어요.',gone:'이미 지워졌거나 찾을 수 없어요.',login:'로그인이 필요해요. 다시 로그인해주세요.',fast:'조금만 천천히 보내주세요.',ban:'규칙을 여러 번 어겨 지금은 채팅할 수 없어요.',form:'입력한 내용을 다시 확인해주세요.',auth:'로그인을 마치지 못했어요. 다시 해주세요.',photo:'사진을 올리지 못했어요. 잠시 뒤 다시 해주세요.'};
 const oops=r=>{if(!r?.err)return false;toast(ERR[r.err]||ERR.net);return true};
 const word1=k=>(WORDS[k]||TW[k]||[k])[0];
 const once=f=>async(...a)=>{if(busy)return;busy=true;document.body.classList.add('busy');try{return await f(...a)}finally{busy=false;document.body.classList.remove('busy')}};
+let htOn=false;const htq=new Set,LAND=/^#(world|whisky|tasting)-/.test(location.hash)&&performance.getEntriesByType?.('navigation')[0]?.type==='navigate';
+const keepHt=()=>{try{localStorage.setItem('wp-day',JSON.stringify(HT))}catch{}};
+function hit(ev){if(!DB||HT.op||navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;if(!htOn){htq.add(ev);return}
+  const d=new Date(Date.now()+324e5).toISOString().slice(0,10);if(HT.d!==d){HT.d=d;HT.e=[];if(ev!=='visit')hit('visit')}if(HT.e.includes(ev))return;HT.e.push(ev);if(ev==='new')delete HT.nw;keepHt();rpc('hit',{ev})}
+function hitOn(land){if(boss&&!HT.op){HT.op=1;keepHt()}htOn=true;hit('visit');if(HT.nw)hit('new');if(land)hit('link');for(const e of htq)hit(e);htq.clear()}
 let PG=null,pgOn=0,boss=false;const CR=new Set;
 let AL=null,alOn=false,FD=null,LK={t:0,n:[],c:[]},fdOn=false,lkOn=false,lkS=false;
 let ready0=false,busy=false,cur=0,pulsing=false;
@@ -2176,7 +2183,7 @@ async function board(){const d=await rpc('board');if(!d||d.err)return false;cons
   for(let i=CH.length;i--;)if(CH[i][0]==='sys'&&!by(CH[i][1]))CH.splice(i,1);
   if(S.open&&!by(S.open))S.open=null;if(S.iw&&!by(S.iw)){S.iw=null;if(S.sub==='info')S.sub=null}ready0=true;return true}
 async function mine(){for(const k of Object.keys(my))delete my[k];const d=S.me?await rpc('me'):null;if(!d||d.err)return d;
-  if(d.nick){NICK=d.nick;for(const v of d.notes){const w=W.find(w=>w.id===v.w);if(w)my[w.n]={x:v.x,y:v.y,z:v.z,a:v.a,t:v.t,b:v.b,f:v.f,r:v.r||'',p:v.p||null}}boss=!!d.ad}return d}
+  if(d.nick){NICK=d.nick;for(const v of d.notes){const w=W.find(w=>w.id===v.w);if(w)my[w.n]={x:v.x,y:v.y,z:v.z,a:v.a,t:v.t,b:v.b,f:v.f,r:v.r||'',p:v.p||null}}boss=!!d.ad;if(boss&&!HT.op){HT.op=1;keepHt()}}return d}
 const soft=()=>{if(S.auth||S.sub==='note'||S.sub==='neww'||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)||document.hidden)return;S.keep=true;render()};
 async function loadRv(n){const w=by(n);if(!w?.id||!w.c)return;const d=await rpc('whisky_notes',{whisky:w.id});if(Array.isArray(d?.l)){RV[n]=d.l;RC[n]=d.n}else if(!RV[n]?.length)RC[n]=-1;if(S.open===n&&S.tab==='map')soft()}
 async function loadFd(){const d=await rpc('feed');if(Array.isArray(d))FD=d;else if(!FD)FD=0;if(S.tab==='feed'&&!S.sub)soft()}
@@ -2220,11 +2227,11 @@ const leave=once(async()=>{const l=await rpc('old_photos',{everything:true});if(
   const r=await rpc('leave_planet',{keep:S.bk==='k'});if(oops(r))return;for(const m of CH)if(m[0]===0&&m[2])m.q=1;await signout();await board();Object.assign(S,{auth:null,sub:null,tab:'map',open:null,ad:null,top:false,dw:null});front();render();toast('탈퇴했어요. 그동안 고마웠어요.');$('#home')?.focus({preventScroll:true})});
 const gback=async()=>{const h=new URLSearchParams(location.hash.slice(1));if(!h.has('state')||!(h.has('id_token')||h.has('error')))return null;history.replaceState(null,'',location.pathname+location.search);let v=null;try{v=JSON.parse(sessionStorage.getItem('wp-in'));sessionStorage.removeItem('wp-in')}catch{}if(!DB||!v||v.st!==h.get('state')||!h.has('id_token'))return false;try{const{error}=await DB.auth.signInWithIdToken({provider:'google',token:h.get('id_token'),nonce:v.n});if(error)console.warn('login',error.message);return !error}catch{return false}};
 async function boot(){const gb=await gback(),u=new URL(location),back=gb!==null||u.searchParams.has('code')||u.searchParams.has('error'),fail=gb===false||u.searchParams.has('error');
-  const ses=DB?(await DB.auth.getSession()).data.session:null;if(back){for(const k of['code','error','error_code','error_description','state'])u.searchParams.delete(k);u.hash='';history.replaceState(null,'',u)}
+  const ses=DB?(await DB.auth.getSession()).data.session:null;if(back){for(const k of['code','error','error_code','error_description','state'])u.searchParams.delete(k);u.hash='';history.replaceState(null,'',u);try{if(sessionStorage.getItem('wp-adm')){sessionStorage.removeItem('wp-adm');location.replace('admin.html');return}}catch{}}
   if(!await board()){oops({err:'net'});land(back);render();return}
   if(ses)S.me=ses.user.app_metadata.provider==='kakao'?'카카오':'Google';const d=await mine();loadLk(false);if(ses)sweep();const had=unpend(),go=!had&&regain(back,!!ses);S.exp=had&&!S.me;if(had||back)S.tip=false;land(had||back);
   if(ses&&d&&!d.err&&!d.nick&&!(back&&await join())){await signout();S.exp=had}
-  if(d?.err)oops(d);if(back&&!had&&!go&&S.me)S.tab='my';render();if(fail||back&&!ses)oops({err:'auth'});else if(had&&S.me)save()
+  hitOn(LAND&&!back);if(d?.err)oops(d);if(back&&!had&&!go&&S.me)S.tab='my';render();if(fail||back&&!ses)oops({err:'auth'});else if(had&&S.me)save()
   await pulse()}
 render();boot();
 let rd=null;
