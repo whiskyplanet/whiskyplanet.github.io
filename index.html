@@ -1198,7 +1198,7 @@ function calc(){
   const cut=new Set(p.filter(([w])=>WORDS[w][2]!=='smoke'&&WORDS[w][3]).map(([w])=>w)).size*.5;
   return{x:nudge(BODY[S.body??2][1],0),y:nudge(sm.length?Math.max(...sm)-Math.min(1.5,cut):Math.min(0,...v),1),z:calcZ()};
 }
-const setNote=m=>Object.assign(S,{aroma:{...m?.a},taste:{...m?.t},body:m?.b??null,fin:fins(m?.f),rv:m?.r||'',ag:m?.ag||null,ph:m?.p?{id:m.p}:m?.ph||null,re:false}),keepNote=()=>({...calc(),a:{...S.aroma},t:{...S.taste},b:S.body,f:[...S.fin],r:S.rv.trim(),ag:S.ag,p:S.ph?.id||null});
+const setNote=m=>Object.assign(S,{aroma:{...m?.a},taste:{...m?.t},body:m?.b??null,fin:fins(m?.f),rv:m?.r||'',ph:m?.p?{id:m.p}:m?.ph||null,re:false}),keepNote=()=>({...calc(),a:{...S.aroma},t:{...S.taste},b:S.body,f:[...S.fin],r:S.rv.trim(),p:S.ph?.id||null});
 setNote();
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2081,7 +2081,7 @@ async function board(){const d=await rpc('board');if(!d||d.err)return false;cons
   for(let i=CH.length;i--;)if(CH[i][0]==='sys'&&!by(CH[i][1]))CH.splice(i,1);
   if(S.open&&!by(S.open))S.open=null;if(S.iw&&!by(S.iw)){S.iw=null;if(S.sub==='info')S.sub=null}ready0=true;return true}
 async function mine(){for(const k of Object.keys(my))delete my[k];const d=S.me?await rpc('me'):null;if(!d||d.err)return d;
-  if(d.nick){NICK=d.nick;for(const v of d.notes){const w=W.find(w=>w.id===v.w);if(w)my[w.n]={x:v.x,y:v.y,z:v.z,a:v.a,t:v.t,b:v.b,f:v.f,ag:v.ag,r:v.r||'',p:v.p||null}}boss=!!d.ad}return d}
+  if(d.nick){NICK=d.nick;for(const v of d.notes){const w=W.find(w=>w.id===v.w);if(w)my[w.n]={x:v.x,y:v.y,z:v.z,a:v.a,t:v.t,b:v.b,f:v.f,r:v.r||'',p:v.p||null}}boss=!!d.ad}return d}
 const soft=()=>{if(S.auth||S.sub==='note'||S.sub==='neww'||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)||document.hidden)return;S.keep=true;render()};
 async function loadRv(n){const w=by(n);if(!w?.id||!w.c)return;const d=await rpc('whisky_notes',{whisky:w.id});if(Array.isArray(d?.l)){RV[n]=d.l;RC[n]=d.n}else if(!RV[n]?.length)RC[n]=-1;if(S.open===n&&S.tab==='map')soft()}
 async function loadFd(){const d=await rpc('feed');if(Array.isArray(d))FD=d;else if(!FD)FD=0;if(S.tab==='feed'&&!S.sub)soft()}
@@ -2098,7 +2098,7 @@ async function pulse(){if(pulsing||!DB)return;pulsing=true;try{const d=await rpc
   if(d.l.length){const first=!cur;cur=d.l[d.l.length-1].id;if(!first&&d.l.some(v=>v.k==='sys')){await board();for(const v of d.l)if(v.k==='sys')delete RV[v.w];soft()}const l=d.l.filter(v=>v.k!=='sys'||by(v.w)).map(msg);if(first){CH.push(...l);const g=$('#clog');if(g){g.innerHTML=CH.map(line).join('');g.scrollTop=g.scrollHeight}else soft()}else l.forEach(say)}
   let ch=false;for(const m of CH)if(m[0]!=='sys'&&!(m[3]>2)&&d.off.includes(m.i)){m[3]=3;ch=true}while(CH.length>100)CH.shift();if(ch){const l=$('#clog');if(l)l.innerHTML=CH.map(line).join('')}}finally{pulsing=false}}
 setInterval(()=>{if(!document.hidden)pulse()},5000);setInterval(async()=>{if(!document.hidden&&await board())soft();if(!document.hidden&&S.tab!=='my')loadLk(false);if(!document.hidden&&S.sub==='page')loadPg()},60000);
-const pend=()=>{try{sessionStorage.setItem('wp-note',JSON.stringify({w:S.w,nw:S.nw,a:S.aroma,t:S.taste,b:S.body,f:[...S.fin],r:S.rv,ag:S.ag,ph:S.ph}))}catch{}};
+const pend=()=>{try{sessionStorage.setItem('wp-note',JSON.stringify({w:S.w,nw:S.nw,a:S.aroma,t:S.taste,b:S.body,f:[...S.fin],r:S.rv,ph:S.ph}))}catch{}};
 const unpend=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('wp-note'));sessionStorage.removeItem('wp-note')}catch{}if(!v||!(v.nw||by(v.w)))return false;start(v.w);setNote(v);S.nw=v.nw;S.part='fin';return true};
 const regain=(back,me)=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('wp-go'));sessionStorage.removeItem('wp-go')}catch{}if(!back||!v)return false;if(v.pg){Object.assign(S,{tab:'feed',sub:'page',pg:v.pg,pf:'feed'});return true}if(v.lk){if(by(v.o)){S.open=S.more=v.o;S.dt='n'}else Object.assign(S,{tab:'feed',fs:v.fs});return true}if(!me){if(by(v.o))S.open=v.o;else{S.tab='add';if(v.i&&by(v.w)){S.iw=v.w;S.sub='info'}}}else{S.tab='add';if(by(v.w)){start(v.w);if(v.i)S.iw=v.w}else if(v.n!=null){S.nn=v.n;S.nr='';S.sub='neww'}}return true};
 async function login(p){if(!DB){oops({err:'net'});return}if(S.auth==='save')pend();else if(S.auth==='log')try{sessionStorage.setItem('wp-go',JSON.stringify(S.want))}catch{}const g=WP.google;if(p==='Google'&&g&&g.home===location.origin+location.pathname){try{const n=crypto.randomUUID()+crypto.randomUUID(),st=crypto.randomUUID(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))].map(b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('wp-in',JSON.stringify({n,st}));location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:g.id,redirect_uri:g.home,response_type:'id_token',scope:'openid email profile',nonce:h,state:st,prompt:'select_account',hl:LG});return}catch(e){console.warn('login',e?.message)}}const{error}=await DB.auth.signInWithOAuth({provider:p==='Google'?'google':'kakao',options:{redirectTo:location.origin+location.pathname}});if(error)oops({err:'auth'})}
@@ -2113,7 +2113,7 @@ const sweep=async()=>{const l=await rpc('old_photos');if(Array.isArray(l))await 
 const dropp=once(async()=>{const o=PG?.n?.p,r=await rpc('drop_photo',{note:S.pg});if(oops(r))return;if(o)await wipe(files(o));if(r)putPg(r);S.auth=null;S.keep=true;render();toast('사진을 지웠어요.')});
 const save=once(async()=>{const nw=S.nw,w=by(S.w);if(!nw&&!w?.id){oops({err:'net'});return}
   const old=my[S.w]?.p||null;let pid=S.ph?.id||null;if(S.ph?.l){pid=await send(S.ph);if(!pid){const{data}=await DB.auth.getSession();if(!data.session){await signout();S.exp=true;ask('save')}oops({err:data.session?'photo':'login'});return}}
-  const r=await rpc('save_note',{whisky:nw?null:w.id,fresh:nw?{n:nw.n,r:nw.u?'none':nw.r}:null,aroma:S.aroma,taste:S.taste,body:S.body,fin:[...S.fin],again:S.ag,review:S.rv.trim()||null,photo:pid});if(S.ph?.l&&r?.err&&r.err!=='net')wipe(files(pid));
+  const r=await rpc('save_note',{whisky:nw?null:w.id,fresh:nw?{n:nw.n,r:nw.u?'none':nw.r}:null,aroma:S.aroma,taste:S.taste,body:S.body,fin:[...S.fin],review:S.rv.trim()||null,photo:pid});if(S.ph?.l&&r?.err&&r.err!=='net')wipe(files(pid));
   if(r?.err==='bad'){S.re=true;S.keep=true;render();$('#rv')?.focus();return}
   if(r?.err==='login'){await signout();S.exp=true;ask('save');oops(r);return}
   if(oops(r))return;if(old&&old!==pid)wipe(files(old));S.ph=pid?{id:pid}:null;fdOn=false;await board();await mine();const t=W.find(v=>v.id===r.id);if(!t){oops({err:'net'});return}
